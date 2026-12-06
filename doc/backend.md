@@ -52,6 +52,25 @@ and CSV. Spreadsheet parsing uses `calamine`; CSV has a native parser; the
 count-only XLSX path streams row events with `quick-xml`. XLSX/ODS archive
 expansion is bounded before large in-memory structures are built.
 
+### Input sizes and memory safety
+
+Treat uploaded files and archive/XML metadata as untrusted input. Enforce limits
+before allocating or materialising data, and keep parser limits (file bytes,
+uncompressed archive bytes, rows, columns, and cells) consistent across
+streaming and in-memory paths.
+
+- Use checked or saturating arithmetic for sizes and offsets derived from input.
+  Reject values that overflow or exceed format and application limits.
+- Validate spreadsheet row/column references before using them as vector
+  indexes or allocation sizes; do not trust declared dimensions over observed,
+  bounded content.
+- Avoid raw pointers and `unsafe` for buffer manipulation. If unavoidable,
+  document the safety invariants and keep the operation isolated.
+- Prefer safe Rust APIs for string and byte handling; do not manually append C
+  terminators or perform unchecked copies.
+- Add regression tests for malformed dimensions, extreme indexes, archive
+  expansion, and boundary-size arithmetic when changing parsers or limits.
+
 Operations can be called independently or ordered in a pipeline. Typical stages
 are schema validation, row transformation, profile/statistics calculation, and
 serialization to CSV/JSON/NDJSON/XLSX. Batch processing stores job metadata in
