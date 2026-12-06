@@ -205,6 +205,15 @@ async fn avatar_upload() {
         avatar
     );
 
+    app.post_json("/api/v1/auth/logout", serde_json::json!({}))
+        .await;
+    app.logout_local();
+    assert_eq!(app.login_admin().await.status, StatusCode::OK);
+    assert_eq!(
+        app.get("/api/v1/auth/me").await.json["user"]["avatar"],
+        avatar
+    );
+
     // non-image rejected
     let bad = app
         .post_file(
