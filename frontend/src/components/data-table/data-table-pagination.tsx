@@ -1,29 +1,24 @@
-import {
-  ChevronsLeft,
-  ChevronsRight,
-  ChevronLeft,
-  ChevronRight,
-} from 'lucide-react'
-import { Button } from '@/components/ui/button'
+import { ChevronsLeft, ChevronsRight, ChevronLeft, ChevronRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from '@/components/ui/select'
-import { CardFooter } from '@/components/ui/card'
-import { useI18n } from '@/i18n/context'
-import { PAGINATION_OPTIONS } from '@/lib/constants'
+} from "@/components/ui/select";
+import { CardFooter } from "@/components/ui/card";
+import { useI18n } from "@/i18n/context";
+import { PAGINATION_OPTIONS } from "@/lib/constants";
 
 interface DataTablePaginationProps {
-  currentPage: number
-  lastPage: number
-  perPage: number
-  total: number
-  selectedCount: number
-  onPageChange: (page: number) => void
-  onPerPageChange: (value: string) => void
+  currentPage: number;
+  lastPage: number;
+  perPage: number;
+  total: number;
+  selectedCount: number;
+  onPageChange: (page: number) => void;
+  onPerPageChange: (value: string) => void;
 }
 
 export function DataTablePagination({
@@ -35,22 +30,22 @@ export function DataTablePagination({
   onPageChange,
   onPerPageChange,
 }: DataTablePaginationProps) {
-  const { t } = useI18n()
+  const { t } = useI18n();
 
-  const start = total === 0 ? 0 : (currentPage - 1) * perPage + 1
-  const end = Math.min(currentPage * perPage, total)
+  const start = total === 0 ? 0 : (currentPage - 1) * perPage + 1;
+  const end = Math.min(currentPage * perPage, total);
 
   return (
     <CardFooter className="flex items-center justify-between gap-4 py-4">
       <span className="text-sm text-muted-foreground">
         {selectedCount > 0
-          ? t('n_rows_selected', { selected: selectedCount, total })
-          : t('showing_range', { start, end, total })}
+          ? t("n_rows_selected", { selected: selectedCount, total })
+          : t("showing_range", { start, end, total })}
       </span>
       <div className="flex items-center gap-4">
         <div className="flex items-center gap-2">
           <span className="text-sm text-muted-foreground whitespace-nowrap">
-            {t('rows_per_page')}
+            {t("rows_per_page")}
           </span>
           <Select value={String(perPage)} onValueChange={onPerPageChange}>
             <SelectTrigger className="h-8 w-[70px]">
@@ -66,7 +61,7 @@ export function DataTablePagination({
           </Select>
         </div>
         <span className="text-sm text-muted-foreground whitespace-nowrap">
-          {t('page_of', { current: currentPage, total: lastPage })}
+          {t("page_of", { current: currentPage, total: lastPage })}
         </span>
         <div className="flex items-center gap-1">
           <Button
@@ -108,5 +103,5 @@ export function DataTablePagination({
         </div>
       </div>
     </CardFooter>
-  )
+  );
 }

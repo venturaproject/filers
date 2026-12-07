@@ -1,21 +1,12 @@
-import { cn } from "@/lib/utils"
-import { Button } from "@/components/ui/button"
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card"
-import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
-import { useI18n } from "@/i18n/context"
+import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { useI18n } from "@/i18n/context";
 
-export function LoginForm({
-  className,
-  ...props
-}: React.ComponentPropsWithoutRef<"div">) {
-  const { t } = useI18n()
+export function LoginForm({ className, ...props }: React.ComponentPropsWithoutRef<"div">) {
+  const { t } = useI18n();
 
   return (
     <div className={cn("flex flex-col gap-6", className)} {...props}>
@@ -23,7 +14,9 @@ export function LoginForm({
         <CardHeader className="text-center">
           <CardTitle className="text-xl">Bienvenido de nuevo</CardTitle>
           <CardDescription>
-            {t('enter_email_and_password_below')}<br />{t('to_log_into_your_account')}
+            {t("enter_email_and_password_below")}
+            <br />
+            {t("to_log_into_your_account")}
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -57,20 +50,12 @@ export function LoginForm({
               <div className="grid gap-6">
                 <div className="grid gap-2">
                   <Label htmlFor="email">Correo electrónico</Label>
-                  <Input
-                    id="email"
-                    type="email"
-                    placeholder="m@example.com"
-                    required
-                  />
+                  <Input id="email" type="email" placeholder="m@example.com" required />
                 </div>
                 <div className="grid gap-2">
                   <div className="flex items-center">
                     <Label htmlFor="password">Contraseña</Label>
-                    <a
-                      href="#"
-                      className="ml-auto text-sm underline-offset-4 hover:underline"
-                    >
+                    <a href="#" className="ml-auto text-sm underline-offset-4 hover:underline">
                       ¿Olvidó su contraseña?
                     </a>
                   </div>
@@ -91,9 +76,9 @@ export function LoginForm({
         </CardContent>
       </Card>
       <div className="text-balance text-center text-xs text-muted-foreground [&_a]:underline [&_a]:underline-offset-4 [&_a]:hover:text-primary  ">
-        Al hacer clic en continuar, acepta nuestros <a href="#">Términos de servicio</a>{" "}
-        y <a href="#">Política de privacidad</a>.
+        Al hacer clic en continuar, acepta nuestros <a href="#">Términos de servicio</a> y{" "}
+        <a href="#">Política de privacidad</a>.
       </div>
     </div>
-  )
+  );
 }

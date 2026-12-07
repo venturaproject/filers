@@ -1,52 +1,52 @@
-import { createColumnHelper } from '@tanstack/react-table'
-import { Badge } from '@/components/ui/badge'
-import type { JobKind, JobOrigin, JobSummary, Operation } from '@/services/files-api'
-import { JobStatusBadge, STATUS_LABEL } from './status-badge'
+import { createColumnHelper } from "@tanstack/react-table";
+import { Badge } from "@/components/ui/badge";
+import type { JobKind, JobOrigin, JobSummary, Operation } from "@/services/files-api";
+import { JobStatusBadge, STATUS_LABEL } from "./status-badge";
 
-export { STATUS_LABEL }
+export { STATUS_LABEL };
 
 export const OPERATION_LABEL: Record<Operation, string> = {
-  parse: 'Parsear',
-  profile: 'Perfilar',
-  validate: 'Validar',
-  convert: 'Convertir',
-  transform: 'Transformar',
-  pipeline: 'Pipeline',
-  batch: 'Lote',
-  pdf_info: 'PDF · info',
-  pdf_text: 'PDF · texto',
-  pdf_forms: 'PDF · formulario',
-  pdf_split: 'PDF · dividir',
-  pdf_merge: 'PDF · unir',
-  pdf_extract: 'PDF · extracción (IA)',
-  ocr: 'OCR (visión)',
-}
+  parse: "Parsear",
+  profile: "Perfilar",
+  validate: "Validar",
+  convert: "Convertir",
+  transform: "Transformar",
+  pipeline: "Pipeline",
+  batch: "Lote",
+  pdf_info: "PDF · info",
+  pdf_text: "PDF · texto",
+  pdf_forms: "PDF · formulario",
+  pdf_split: "PDF · dividir",
+  pdf_merge: "PDF · unir",
+  pdf_extract: "PDF · extracción (IA)",
+  ocr: "OCR (visión)",
+};
 
 export const KIND_LABEL: Record<JobKind, string> = {
-  sync: 'Síncrono',
-  batch: 'Batch',
-}
+  sync: "Síncrono",
+  batch: "Batch",
+};
 
 export const ORIGIN_LABEL: Record<JobOrigin, string> = {
-  api_key: 'API key',
-  oauth_client: 'OAuth',
-  admin: 'Panel',
-  service: 'Servicio',
-}
+  api_key: "API key",
+  oauth_client: "OAuth",
+  admin: "Panel",
+  service: "Servicio",
+};
 
 export function formatDuration(ms: number | null): string {
-  if (ms == null) return '—'
-  if (ms < 1000) return `${ms} ms`
-  return `${(ms / 1000).toFixed(1)} s`
+  if (ms == null) return "—";
+  if (ms < 1000) return `${ms} ms`;
+  return `${(ms / 1000).toFixed(1)} s`;
 }
 
-const col = createColumnHelper<JobSummary>()
+const col = createColumnHelper<JobSummary>();
 
 export function buildJobsColumns() {
   return [
-    col.accessor('label', {
-      id: 'label',
-      header: () => 'Trabajo',
+    col.accessor("label", {
+      id: "label",
+      header: () => "Trabajo",
       cell: (info) => (
         <div className="min-w-0">
           <div className="truncate font-medium">
@@ -58,32 +58,32 @@ export function buildJobsColumns() {
         </div>
       ),
     }),
-    col.accessor('status', {
-      id: 'status',
-      header: () => 'Estado',
+    col.accessor("status", {
+      id: "status",
+      header: () => "Estado",
       cell: (info) => <JobStatusBadge status={info.getValue()} />,
     }),
-    col.accessor('kind', {
-      id: 'kind',
-      header: () => 'Modo',
+    col.accessor("kind", {
+      id: "kind",
+      header: () => "Modo",
       cell: (info) => (
         <Badge variant="secondary" className="font-normal">
           {KIND_LABEL[info.getValue()]}
         </Badge>
       ),
     }),
-    col.accessor('operation', {
-      id: 'operation',
-      header: () => 'Operación',
+    col.accessor("operation", {
+      id: "operation",
+      header: () => "Operación",
       cell: (info) => (
         <Badge variant="outline" className="font-normal">
           {OPERATION_LABEL[info.getValue()] ?? info.getValue()}
         </Badge>
       ),
     }),
-    col.accessor('origin', {
-      id: 'origin',
-      header: () => 'Origen',
+    col.accessor("origin", {
+      id: "origin",
+      header: () => "Origen",
       cell: (info) => (
         <div className="text-sm">
           <Badge variant="outline" className="font-normal">
@@ -98,61 +98,61 @@ export function buildJobsColumns() {
       ),
     }),
     col.display({
-      id: 'files',
-      header: () => 'Archivos',
+      id: "files",
+      header: () => "Archivos",
       cell: ({ row }) => {
-        const { files_processed, files_failed, files_total } = row.original
+        const { files_processed, files_failed, files_total } = row.original;
         return (
           <span className="text-sm">
             {files_processed}
             {files_failed > 0 && <span className="text-destructive"> · {files_failed} err</span>}
             <span className="text-muted-foreground"> / {files_total}</span>
           </span>
-        )
+        );
       },
     }),
-    col.accessor('total_rows', {
-      id: 'total_rows',
-      header: () => 'Filas',
+    col.accessor("total_rows", {
+      id: "total_rows",
+      header: () => "Filas",
       cell: (info) => (
-        <span className="tabular-nums">{info.getValue().toLocaleString('es-ES')}</span>
+        <span className="tabular-nums">{info.getValue().toLocaleString("es-ES")}</span>
       ),
     }),
-    col.accessor('duration_ms', {
-      id: 'duration_ms',
-      header: () => 'Duración',
+    col.accessor("duration_ms", {
+      id: "duration_ms",
+      header: () => "Duración",
       cell: (info) => <span className="tabular-nums">{formatDuration(info.getValue())}</span>,
     }),
-    col.accessor('created_at', {
-      id: 'created_at',
-      header: () => 'Creado',
+    col.accessor("created_at", {
+      id: "created_at",
+      header: () => "Creado",
       cell: (info) => (
         <span className="text-xs text-muted-foreground">
-          {new Date(info.getValue()).toLocaleString('es-ES')}
+          {new Date(info.getValue()).toLocaleString("es-ES")}
         </span>
       ),
     }),
-    col.accessor('completed_at', {
-      id: 'completed_at',
-      header: () => 'Finalizado',
+    col.accessor("completed_at", {
+      id: "completed_at",
+      header: () => "Finalizado",
       cell: (info) => (
         <span className="text-xs text-muted-foreground">
-          {info.getValue() ? new Date(info.getValue() as string).toLocaleString('es-ES') : '—'}
+          {info.getValue() ? new Date(info.getValue() as string).toLocaleString("es-ES") : "—"}
         </span>
       ),
     }),
-  ]
+  ];
 }
 
 export const jobColumnLabels: Record<string, string> = {
-  label: 'Trabajo',
-  status: 'Estado',
-  kind: 'Modo',
-  operation: 'Operación',
-  origin: 'Origen',
-  files: 'Archivos',
-  total_rows: 'Filas',
-  duration_ms: 'Duración',
-  created_at: 'Creado',
-  completed_at: 'Finalizado',
-}
+  label: "Trabajo",
+  status: "Estado",
+  kind: "Modo",
+  operation: "Operación",
+  origin: "Origen",
+  files: "Archivos",
+  total_rows: "Filas",
+  duration_ms: "Duración",
+  created_at: "Creado",
+  completed_at: "Finalizado",
+};

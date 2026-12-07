@@ -1,28 +1,28 @@
-import * as React from "react"
-import type { Editor } from "@tiptap/react"
-import type { FormatAction } from "../types"
-import type { VariantProps } from "class-variance-authority"
-import type { toggleVariants } from "@/components/ui/toggle"
-import { cn } from "@/lib/utils"
-import { CaretDownIcon } from "@radix-ui/react-icons"
+import * as React from "react";
+import type { Editor } from "@tiptap/react";
+import type { FormatAction } from "../types";
+import type { VariantProps } from "class-variance-authority";
+import type { toggleVariants } from "@/components/ui/toggle";
+import { cn } from "@/lib/utils";
+import { CaretDownIcon } from "@radix-ui/react-icons";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu"
-import { ToolbarButton } from "./toolbar-button"
-import { ShortcutKey } from "./shortcut-key"
-import { getShortcutKey } from "../utils"
+} from "@/components/ui/dropdown-menu";
+import { ToolbarButton } from "./toolbar-button";
+import { ShortcutKey } from "./shortcut-key";
+import { getShortcutKey } from "../utils";
 
 interface ToolbarSectionProps extends VariantProps<typeof toggleVariants> {
-  editor: Editor
-  actions: FormatAction[]
-  activeActions?: string[]
-  mainActionCount?: number
-  dropdownIcon?: React.ReactNode
-  dropdownTooltip?: string
-  dropdownClassName?: string
+  editor: Editor;
+  actions: FormatAction[];
+  activeActions?: string[];
+  mainActionCount?: number;
+  dropdownIcon?: React.ReactNode;
+  dropdownTooltip?: string;
+  dropdownClassName?: string;
 }
 
 export const ToolbarSection: React.FC<ToolbarSectionProps> = ({
@@ -39,16 +39,13 @@ export const ToolbarSection: React.FC<ToolbarSectionProps> = ({
   const { mainActions, dropdownActions } = React.useMemo(() => {
     const sortedActions = actions
       .filter((action) => activeActions.includes(action.value))
-      .sort(
-        (a, b) =>
-          activeActions.indexOf(a.value) - activeActions.indexOf(b.value)
-      )
+      .sort((a, b) => activeActions.indexOf(a.value) - activeActions.indexOf(b.value));
 
     return {
       mainActions: sortedActions.slice(0, mainActionCount),
       dropdownActions: sortedActions.slice(mainActionCount),
-    }
-  }, [actions, activeActions, mainActionCount])
+    };
+  }, [actions, activeActions, mainActionCount]);
 
   const renderToolbarButton = React.useCallback(
     (action: FormatAction) => (
@@ -65,8 +62,8 @@ export const ToolbarSection: React.FC<ToolbarSectionProps> = ({
         {action.icon}
       </ToolbarButton>
     ),
-    [editor, size, variant]
-  )
+    [editor, size, variant],
+  );
 
   const renderDropdownMenuItem = React.useCallback(
     (action: FormatAction) => (
@@ -83,12 +80,10 @@ export const ToolbarSection: React.FC<ToolbarSectionProps> = ({
         <ShortcutKey keys={action.shortcuts} />
       </DropdownMenuItem>
     ),
-    [editor]
-  )
+    [editor],
+  );
 
-  const isDropdownActive = dropdownActions.some((action) =>
-    action.isActive(editor)
-  )
+  const isDropdownActive = dropdownActions.some((action) => action.isActive(editor));
 
   return (
     <>
@@ -113,7 +108,7 @@ export const ToolbarSection: React.FC<ToolbarSectionProps> = ({
         </DropdownMenu>
       )}
     </>
-  )
-}
+  );
+};
 
-export default ToolbarSection
+export default ToolbarSection;

@@ -1,8 +1,8 @@
-import { useLocation, useNavigate } from 'react-router-dom'
-import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
-import { pathFor } from '@/lib/app-routes'
-import { usePermission } from '@/hooks/use-permission'
-import { useI18n } from '@/i18n/context'
+import { useLocation, useNavigate } from "react-router-dom";
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { pathFor } from "@/lib/app-routes";
+import { usePermission } from "@/hooks/use-permission";
+import { useI18n } from "@/i18n/context";
 
 /**
  * Shared sub-navigation for the Access Control area. The sidebar only links to
@@ -10,29 +10,29 @@ import { useI18n } from '@/i18n/context'
  * the same section, rather than as separate top-level nav entries.
  */
 export function AccessControlTabs() {
-  const { t } = useI18n()
-  const { checkPermission } = usePermission()
-  const navigate = useNavigate()
-  const { pathname } = useLocation()
+  const { t } = useI18n();
+  const { checkPermission } = usePermission();
+  const navigate = useNavigate();
+  const { pathname } = useLocation();
 
-  const current = pathname.startsWith('/admin/roles')
-    ? 'roles'
-    : pathname.startsWith('/admin/permissions')
-      ? 'permissions'
-      : 'users'
+  const current = pathname.startsWith("/admin/roles")
+    ? "roles"
+    : pathname.startsWith("/admin/permissions")
+      ? "permissions"
+      : "users";
 
   const tabs = [
-    { value: 'users', label: t('users') || 'Usuarios', permission: 'users.view' },
-    { value: 'roles', label: t('roles') || 'Roles', permission: 'roles.view' },
-    { value: 'permissions', label: t('permissions') || 'Permisos', permission: 'permissions.view' },
-  ].filter((tab) => checkPermission(tab.permission))
+    { value: "users", label: t("users") || "Usuarios", permission: "users.view" },
+    { value: "roles", label: t("roles") || "Roles", permission: "roles.view" },
+    { value: "permissions", label: t("permissions") || "Permisos", permission: "permissions.view" },
+  ].filter((tab) => checkPermission(tab.permission));
 
-  if (tabs.length < 2) return null
+  if (tabs.length < 2) return null;
 
   const handleChange = (value: string) => {
-    if (value === current) return
-    navigate(pathFor(`admin.${value}.index`))
-  }
+    if (value === current) return;
+    navigate(pathFor(`admin.${value}.index`));
+  };
 
   return (
     <Tabs value={current} onValueChange={handleChange}>
@@ -44,5 +44,5 @@ export function AccessControlTabs() {
         ))}
       </TabsList>
     </Tabs>
-  )
+  );
 }

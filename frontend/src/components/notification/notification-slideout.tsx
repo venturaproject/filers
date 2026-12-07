@@ -1,8 +1,8 @@
-import React from 'react';
-import { X } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { ScrollArea } from '@/components/ui/scroll-area';
-import NotificationList from '@/components/notification/notification-list';
+import React from "react";
+import { X } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { ScrollArea } from "@/components/ui/scroll-area";
+import NotificationList from "@/components/notification/notification-list";
 
 interface NotificationSlideoutProps {
   isOpen: boolean;
@@ -14,7 +14,7 @@ const NotificationSlideout: React.FC<NotificationSlideoutProps> = ({ isOpen, onC
 
   return (
     <div className="fixed inset-0 z-50 overflow-hidden">
-      <div 
+      <div
         className="absolute inset-0 bg-black/50 backdrop-blur-sm transition-opacity"
         onClick={onClose}
       />
@@ -26,7 +26,7 @@ const NotificationSlideout: React.FC<NotificationSlideoutProps> = ({ isOpen, onC
               <X className="h-5 w-5" />
             </Button>
           </div>
-          
+
           <ScrollArea className="flex-1 p-4">
             <NotificationList />
           </ScrollArea>

@@ -1,29 +1,29 @@
-import React from 'react'
-import { CheckSquare, ChevronDown, MoreVertical, X } from 'lucide-react'
-import { Button } from '@/components/ui/button'
+import React from "react";
+import { CheckSquare, ChevronDown, MoreVertical, X } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu'
-import { useI18n } from '@/i18n/context'
+} from "@/components/ui/dropdown-menu";
+import { useI18n } from "@/i18n/context";
 
 interface BulkSelectionBarProps {
   /** Show/hide bar — pass `selectedIds.size > 0` */
-  visible: boolean
-  selectedCount: number
-  total: number
-  allPageSelected: boolean
-  selectAllRecords: boolean
-  onSelectAllRecords: () => void
-  onSelectPageOnly: () => void
-  onClearSelection: () => void
+  visible: boolean;
+  selectedCount: number;
+  total: number;
+  allPageSelected: boolean;
+  selectAllRecords: boolean;
+  onSelectAllRecords: () => void;
+  onSelectPageOnly: () => void;
+  onClearSelection: () => void;
   /** Bulk action items rendered inside the actions dropdown */
-  actions: React.ReactNode
+  actions: React.ReactNode;
   /** Pre-computed count label e.g. "3 users selected" */
-  countLabel: string
+  countLabel: string;
   /** Label for the "select all N records" link */
-  selectAllLabel?: string
+  selectAllLabel?: string;
 }
 
 export function BulkSelectionBar({
@@ -39,9 +39,9 @@ export function BulkSelectionBar({
   countLabel,
   selectAllLabel,
 }: BulkSelectionBarProps) {
-  const { t } = useI18n()
+  const { t } = useI18n();
 
-  if (!visible) return null
+  if (!visible) return null;
 
   return (
     <div className="flex items-center gap-3 rounded-lg border border-primary/20 bg-primary/5 px-4 py-2.5 mb-2">
@@ -69,7 +69,7 @@ export function BulkSelectionBar({
             className="text-sm text-primary underline-offset-4 hover:underline"
             onClick={onSelectPageOnly}
           >
-            {t('select_this_page_only')}
+            {t("select_this_page_only")}
           </button>
         </>
       )}
@@ -80,7 +80,7 @@ export function BulkSelectionBar({
         <DropdownMenuTrigger asChild>
           <Button variant="outline" size="sm" className="h-8 gap-1.5 text-sm font-medium">
             <MoreVertical className="h-3.5 w-3.5" />
-            {t('actions')}
+            {t("actions")}
             <ChevronDown className="h-3.5 w-3.5" />
           </Button>
         </DropdownMenuTrigger>
@@ -96,8 +96,8 @@ export function BulkSelectionBar({
         onClick={onClearSelection}
       >
         <X className="mr-1 h-3 w-3" />
-        {t('deselect_all')}
+        {t("deselect_all")}
       </Button>
     </div>
-  )
+  );
 }

@@ -1,5 +1,5 @@
-import { SidebarMenu, SidebarMenuItem } from '@/components/ui/sidebar';
-import { APP_NAME } from '@/config/env';
+import { SidebarMenu, SidebarMenuItem } from "@/components/ui/sidebar";
+import { APP_NAME } from "@/config/env";
 
 export function CopyrightFooter() {
   const appName = APP_NAME;

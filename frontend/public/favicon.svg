@@ -1,7 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" fill="none">
-  <rect width="1024" height="1024" rx="200" fill="#6366f1"/>
-  <!-- F letter -->
-  <text x="380" y="680" font-family="'Inter','Helvetica Neue',Arial,sans-serif" font-size="580" font-weight="800" fill="white">F</text>
-  <!-- Lightning bolt -->
-  <polygon points="660,120 580,460 640,460 540,900 760,500 680,500 780,120" fill="#fbbf24" opacity="0.95"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="tile" x1="16" y1="12" x2="112" y2="116" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#36D0F4"/>
+      <stop offset="1" stop-color="#2463EB"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="120" height="120" rx="34" fill="url(#tile)"/>
+  <path d="M37 31h37l18 18v48H37V31Z" stroke="#E8FAFF" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M74 32v19h18M48 64h32M48 77h32M48 90h21" stroke="#E8FAFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M27 42v59h57" stroke="#7DEBFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

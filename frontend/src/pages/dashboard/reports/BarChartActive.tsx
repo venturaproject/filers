@@ -1,7 +1,7 @@
-"use client"
+"use client";
 
-import { TrendingUp } from "lucide-react"
-import { Bar, BarChart, CartesianGrid, Rectangle, XAxis } from "recharts"
+import { TrendingUp } from "lucide-react";
+import { Bar, BarChart, CartesianGrid, Rectangle, XAxis } from "recharts";
 
 import {
   Card,
@@ -10,16 +10,16 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from "@/components/ui/card"
+} from "@/components/ui/card";
 import {
   ChartConfig,
   ChartContainer,
   ChartTooltip,
   ChartTooltipContent,
-} from "@/components/ui/chart"
-import { useI18n } from "@/i18n/context"
+} from "@/components/ui/chart";
+import { useI18n } from "@/i18n/context";
 
-export const description = "A bar chart with an active bar"
+export const description = "A bar chart with an active bar";
 
 const chartData = [
   { browser: "chrome", visitors: 187, fill: "var(--color-chrome)" },
@@ -27,7 +27,7 @@ const chartData = [
   { browser: "firefox", visitors: 275, fill: "var(--color-firefox)" },
   { browser: "edge", visitors: 173, fill: "var(--color-edge)" },
   { browser: "other", visitors: 90, fill: "var(--color-other)" },
-]
+];
 
 const chartConfig = {
   visitors: {
@@ -53,16 +53,16 @@ const chartConfig = {
     label: "Otro",
     color: "hsl(var(--chart-5))",
   },
-} satisfies ChartConfig
+} satisfies ChartConfig;
 
 export function BarChartActive() {
-  const { t } = useI18n()
+  const { t } = useI18n();
 
   return (
     <Card>
       <CardHeader>
-        <CardTitle>{t('bar_chart_active_title')}</CardTitle>
-        <CardDescription>{t('date_range_jan_june', { year: '2024' })}</CardDescription>
+        <CardTitle>{t("bar_chart_active_title")}</CardTitle>
+        <CardDescription>{t("date_range_jan_june", { year: "2024" })}</CardDescription>
       </CardHeader>
       <CardContent>
         <ChartContainer config={chartConfig}>
@@ -73,14 +73,9 @@ export function BarChartActive() {
               tickLine={false}
               tickMargin={10}
               axisLine={false}
-              tickFormatter={(value) =>
-                chartConfig[value as keyof typeof chartConfig]?.label
-              }
+              tickFormatter={(value) => chartConfig[value as keyof typeof chartConfig]?.label}
             />
-            <ChartTooltip
-              cursor={false}
-              content={<ChartTooltipContent hideLabel />}
-            />
+            <ChartTooltip cursor={false} content={<ChartTooltipContent hideLabel />} />
             <Bar
               dataKey="visitors"
               strokeWidth={2}
@@ -95,7 +90,7 @@ export function BarChartActive() {
                     strokeDasharray={4}
                     strokeDashoffset={4}
                   />
-                )
+                );
               }}
             />
           </BarChart>
@@ -103,12 +98,10 @@ export function BarChartActive() {
       </CardContent>
       <CardFooter className="flex-col items-start gap-2 text-sm">
         <div className="flex gap-2 font-medium leading-none">
-          {t('trending_up_this_month', { percentage: '5.2%' })} <TrendingUp className="h-4 w-4" />
+          {t("trending_up_this_month", { percentage: "5.2%" })} <TrendingUp className="h-4 w-4" />
         </div>
-        <div className="leading-none text-muted-foreground">
-          {t('chart_visitors_description')}
-        </div>
+        <div className="leading-none text-muted-foreground">{t("chart_visitors_description")}</div>
       </CardFooter>
     </Card>
-  )
+  );
 }

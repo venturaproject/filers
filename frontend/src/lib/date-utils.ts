@@ -1,57 +1,57 @@
-import { parseTime } from "@internationalized/date"
-import dayjs from "dayjs"
-import duration from "dayjs/plugin/duration"
-import isBetween from "dayjs/plugin/isBetween"
-import relativeTime from "dayjs/plugin/relativeTime"
-import timezone from "dayjs/plugin/timezone"
-import utc from "dayjs/plugin/utc"
+import { parseTime } from "@internationalized/date";
+import dayjs from "dayjs";
+import duration from "dayjs/plugin/duration";
+import isBetween from "dayjs/plugin/isBetween";
+import relativeTime from "dayjs/plugin/relativeTime";
+import timezone from "dayjs/plugin/timezone";
+import utc from "dayjs/plugin/utc";
 
-dayjs.extend(utc)
-dayjs.extend(timezone)
-dayjs.extend(duration)
-dayjs.extend(isBetween)
-dayjs.extend(relativeTime)
+dayjs.extend(utc);
+dayjs.extend(timezone);
+dayjs.extend(duration);
+dayjs.extend(isBetween);
+dayjs.extend(relativeTime);
 
-export type DateLike = string | number | Date
+export type DateLike = string | number | Date;
 
-let localTimeZone: string | undefined
+let localTimeZone: string | undefined;
 
-export { dayjs }
+export { dayjs };
 
-export const isValidDate = (date: DateLike) => dayjs(date).isValid()
+export const isValidDate = (date: DateLike) => dayjs(date).isValid();
 
 export function getLocalTimeZone() {
   if (!localTimeZone) {
-    localTimeZone = Intl.DateTimeFormat().resolvedOptions().timeZone
+    localTimeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
   }
-  return localTimeZone
+  return localTimeZone;
 }
 
 export function safeParseDate(date: DateLike | null | undefined): Date | undefined {
-  const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone
-  if (date instanceof Date) return dayjs.tz(date, timezone).toDate()
-  if (!date || !isValidDate(date)) return undefined
+  const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  if (date instanceof Date) return dayjs.tz(date, timezone).toDate();
+  if (!date || !isValidDate(date)) return undefined;
 
-  return dayjs.tz(date, timezone).toDate()
+  return dayjs.tz(date, timezone).toDate();
 }
 
 export function safeParseTime(time: string | null | undefined): ReturnType<typeof parseTime> | "" {
   try {
-    return parseTime(time ?? "")
+    return parseTime(time ?? "");
   } catch {
-    return ""
+    return "";
   }
 }
 
 export function toLocalDateString(date: DateLike, f = "MM/DD/YYYY, hh:mm A") {
-  if (!isValidDate(date)) return ""
-  return dayjs(date).tz(getLocalTimeZone()).format(f)
+  if (!isValidDate(date)) return "";
+  return dayjs(date).tz(getLocalTimeZone()).format(f);
 }
 
 /** @deprecated */
 export function emailDateFormat(time: DateLike | null | undefined): string {
   if (time) {
-    return dayjs(time).format("DD/MM/YYYY HH:mm")
+    return dayjs(time).format("DD/MM/YYYY HH:mm");
   }
-  return ""
+  return "";
 }

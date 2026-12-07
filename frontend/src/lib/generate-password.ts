@@ -1,5 +1,5 @@
-const DEFAULT_LENGTH = 15
-const CHARSET = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*'
+const DEFAULT_LENGTH = 15;
+const CHARSET = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*";
 
 /**
  * Generate a random password.
@@ -7,9 +7,9 @@ const CHARSET = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!
  * @param length - Password length (default: 15)
  */
 export function generatePassword(length = DEFAULT_LENGTH): string {
-  let password = ''
+  let password = "";
   for (let i = 0; i < length; i++) {
-    password += CHARSET.charAt(Math.floor(Math.random() * CHARSET.length))
+    password += CHARSET.charAt(Math.floor(Math.random() * CHARSET.length));
   }
-  return password
+  return password;
 }

@@ -1,33 +1,27 @@
-"use client"
+"use client";
 
-import * as React from "react"
-import { Label, Pie, PieChart, Sector } from "recharts"
-import { PieSectorDataItem } from "recharts/types/polar/Pie"
+import * as React from "react";
+import { Label, Pie, PieChart, Sector } from "recharts";
+import { PieSectorDataItem } from "recharts/types/polar/Pie";
 
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card"
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import {
   ChartConfig,
   ChartContainer,
   ChartStyle,
   ChartTooltip,
   ChartTooltipContent,
-} from "@/components/ui/chart"
+} from "@/components/ui/chart";
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select"
-import { useI18n } from "@/i18n/context"
+} from "@/components/ui/select";
+import { useI18n } from "@/i18n/context";
 
-export const description = "An interactive pie chart"
+export const description = "An interactive pie chart";
 
 const desktopData = [
   { month: "enero", desktop: 186, fill: "var(--color-enero)" },
@@ -35,7 +29,7 @@ const desktopData = [
   { month: "marzo", desktop: 237, fill: "var(--color-marzo)" },
   { month: "abril", desktop: 173, fill: "var(--color-abril)" },
   { month: "mayo", desktop: 209, fill: "var(--color-mayo)" },
-]
+];
 
 const chartConfig = {
   visitors: {
@@ -67,48 +61,44 @@ const chartConfig = {
     label: "Mayo",
     color: "hsl(var(--chart-5))",
   },
-} satisfies ChartConfig
+} satisfies ChartConfig;
 
 export function PieChartInteractive() {
-  const { t } = useI18n()
-  const id = "pie-interactive"
-  const [activeMonth, setActiveMonth] = React.useState(desktopData[0].month)
+  const { t } = useI18n();
+  const id = "pie-interactive";
+  const [activeMonth, setActiveMonth] = React.useState(desktopData[0].month);
 
   const activeIndex = React.useMemo(
     () => desktopData.findIndex((item) => item.month === activeMonth),
-    [activeMonth]
-  )
-  const months = React.useMemo(() => desktopData.map((item) => item.month), [])
+    [activeMonth],
+  );
+  const months = React.useMemo(() => desktopData.map((item) => item.month), []);
 
   return (
     <Card data-chart={id} className="flex flex-col">
       <ChartStyle id={id} config={chartConfig} />
       <CardHeader className="flex-row items-start space-y-0 pb-0">
         <div className="grid gap-1">
-          <CardTitle>{t('pie_chart_interactive_title')}</CardTitle>
-          <CardDescription>{t('date_range_jan_june', { year: '2024' })}</CardDescription>
+          <CardTitle>{t("pie_chart_interactive_title")}</CardTitle>
+          <CardDescription>{t("date_range_jan_june", { year: "2024" })}</CardDescription>
         </div>
         <Select value={activeMonth} onValueChange={setActiveMonth}>
           <SelectTrigger
             className="ml-auto h-7 w-[130px] rounded-lg pl-2.5"
-            aria-label={t('select_a_value')}
+            aria-label={t("select_a_value")}
           >
-            <SelectValue placeholder={t('select_month')} />
+            <SelectValue placeholder={t("select_month")} />
           </SelectTrigger>
           <SelectContent align="end" className="rounded-xl">
             {months.map((key) => {
-              const config = chartConfig[key as keyof typeof chartConfig]
+              const config = chartConfig[key as keyof typeof chartConfig];
 
               if (!config) {
-                return null
+                return null;
               }
 
               return (
-                <SelectItem
-                  key={key}
-                  value={key}
-                  className="rounded-lg [&_span]:flex"
-                >
+                <SelectItem key={key} value={key} className="rounded-lg [&_span]:flex">
                   <div className="flex items-center gap-2 text-xs">
                     <span
                       className="flex h-3 w-3 shrink-0 rounded-sm"
@@ -119,7 +109,7 @@ export function PieChartInteractive() {
                     {config?.label}
                   </div>
                 </SelectItem>
-              )
+              );
             })}
           </SelectContent>
         </Select>
@@ -131,10 +121,7 @@ export function PieChartInteractive() {
           className="mx-auto aspect-square w-full max-w-[300px]"
         >
           <PieChart>
-            <ChartTooltip
-              cursor={false}
-              content={<ChartTooltipContent hideLabel />}
-            />
+            <ChartTooltip cursor={false} content={<ChartTooltipContent hideLabel />} />
             <Pie
               data={desktopData}
               dataKey="desktop"
@@ -142,10 +129,7 @@ export function PieChartInteractive() {
               innerRadius={60}
               strokeWidth={5}
               activeIndex={activeIndex}
-              activeShape={({
-                              outerRadius = 0,
-                              ...props
-                            }: PieSectorDataItem) => (
+              activeShape={({ outerRadius = 0, ...props }: PieSectorDataItem) => (
                 <g>
                   <Sector {...props} outerRadius={outerRadius + 10} />
                   <Sector
@@ -178,10 +162,10 @@ export function PieChartInteractive() {
                           y={(viewBox.cy || 0) + 24}
                           className="fill-muted-foreground"
                         >
-                          {t('visitors')}
+                          {t("visitors")}
                         </tspan>
                       </text>
-                    )
+                    );
                   }
                 }}
               />
@@ -190,5 +174,5 @@ export function PieChartInteractive() {
         </ChartContainer>
       </CardContent>
     </Card>
-  )
+  );
 }

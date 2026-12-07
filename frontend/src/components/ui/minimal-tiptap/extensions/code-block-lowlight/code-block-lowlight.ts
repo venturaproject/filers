@@ -1,8 +1,8 @@
 import {
   CodeBlockLowlight as TiptapCodeBlockLowlight,
   type CodeBlockLowlightOptions,
-} from "@tiptap/extension-code-block-lowlight"
-import { common, createLowlight } from "lowlight"
+} from "@tiptap/extension-code-block-lowlight";
+import { common, createLowlight } from "lowlight";
 
 export const CodeBlockLowlight = TiptapCodeBlockLowlight.extend({
   addOptions() {
@@ -14,8 +14,8 @@ export const CodeBlockLowlight = TiptapCodeBlockLowlight.extend({
       HTMLAttributes: {
         class: "block-node",
       },
-    } as CodeBlockLowlightOptions
+    } as CodeBlockLowlightOptions;
   },
-})
+});
 
-export default CodeBlockLowlight
+export default CodeBlockLowlight;

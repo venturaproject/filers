@@ -1,11 +1,11 @@
-import { AxiosInstance } from 'axios';
-import pathFor from '@/lib/app-routes';
+import { AxiosInstance } from "axios";
+import pathFor from "@/lib/app-routes";
 
 declare global {
-    interface Window {
-        axios: AxiosInstance;
-    }
+  interface Window {
+    axios: AxiosInstance;
+  }
 
-    /* eslint-disable no-var */
-    var route: typeof pathFor;
+  /* eslint-disable no-var */
+  var route: typeof pathFor;
 }

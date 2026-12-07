@@ -9,89 +9,89 @@ import {
   IconPalette,
   IconBrowserCheck,
   IconNotification,
-} from '@tabler/icons-react'
-import { type SidebarData } from '../types'
-import FilersLogo from '../filers-logo'
+} from "@tabler/icons-react";
+import { type SidebarData } from "../types";
+import FilersLogo from "../filers-logo";
 
 export const sidebarData: SidebarData = {
   teams: [
     {
-      name: 'Filers',
+      name: "Filers",
       logo: FilersLogo,
-      plan: 'File Processing API',
+      plan: "File Processing API",
     },
   ],
   navGroups: [
     {
-      title: 'General',
+      title: "General",
       items: [
         {
-          title: 'Dashboard',
-          url: '/admin',
+          title: "Dashboard",
+          url: "/admin",
           icon: IconLayoutDashboard,
         },
       ],
     },
     {
-      title: 'Procesamiento',
+      title: "Procesamiento",
       items: [
         {
-          title: 'Procesar archivo',
-          url: '/admin/process',
+          title: "Procesar archivo",
+          url: "/admin/process",
           icon: IconUpload,
-          permission: 'files.process',
+          permission: "files.process",
         },
         {
-          title: 'Procesamientos',
-          url: '/admin/jobs',
+          title: "Procesamientos",
+          url: "/admin/jobs",
           icon: IconChecklist,
-          permission: 'files.batch',
+          permission: "files.batch",
         },
         {
-          title: 'Probar OCR / IA',
-          url: '/admin/ocr',
+          title: "Probar OCR / IA",
+          url: "/admin/ocr",
           icon: IconSparkles,
-          permission: 'files.process',
+          permission: "files.process",
         },
       ],
     },
     {
-      title: 'Control de Acceso',
+      title: "Control de Acceso",
       items: [
         {
           // Roles/Permisos are tabs within this page (AccessControlTabs).
-          title: 'Usuarios',
-          url: '/admin/users',
+          title: "Usuarios",
+          url: "/admin/users",
           icon: IconUsers,
-          permission: ['users.view', 'roles.view', 'permissions.view'],
+          permission: ["users.view", "roles.view", "permissions.view"],
         },
       ],
     },
     {
-      title: 'Otros',
+      title: "Otros",
       items: [
         {
-          title: 'Configuración',
+          title: "Configuración",
           icon: IconSettings,
           items: [
             {
-              title: 'Perfil',
-              url: '/admin/settings',
+              title: "Perfil",
+              url: "/admin/settings",
               icon: IconUserCog,
             },
             {
-              title: 'Apariencia',
-              url: '/admin/settings/appearance',
+              title: "Apariencia",
+              url: "/admin/settings/appearance",
               icon: IconPalette,
             },
             {
-              title: 'Notificaciones',
-              url: '/admin/settings/notifications',
+              title: "Notificaciones",
+              url: "/admin/settings/notifications",
               icon: IconNotification,
             },
             {
-              title: 'Visualización',
-              url: '/admin/settings/display',
+              title: "Visualización",
+              url: "/admin/settings/display",
               icon: IconBrowserCheck,
             },
           ],
@@ -99,4 +99,4 @@ export const sidebarData: SidebarData = {
       ],
     },
   ],
-}
+};

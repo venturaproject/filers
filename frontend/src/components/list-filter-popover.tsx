@@ -1,22 +1,22 @@
-import { ListFilter, X } from 'lucide-react'
-import { Button } from '@/components/ui/button'
-import { Checkbox } from '@/components/ui/checkbox'
-import { Separator } from '@/components/ui/separator'
-import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
-import { useI18n } from '@/i18n/context'
+import { ListFilter, X } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Separator } from "@/components/ui/separator";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { useI18n } from "@/i18n/context";
 
 export interface FilterGroup {
-  key: string
-  label: string
-  value: string | undefined
-  allLabel?: string
-  options: { value: string; label: string }[]
-  onChange: (value: string | undefined) => void
+  key: string;
+  label: string;
+  value: string | undefined;
+  allLabel?: string;
+  options: { value: string; label: string }[];
+  onChange: (value: string | undefined) => void;
 }
 
 interface ListFilterPopoverProps {
-  groups: FilterGroup[]
-  onClearAll: () => void
+  groups: FilterGroup[];
+  onClearAll: () => void;
 }
 
 /**
@@ -25,22 +25,22 @@ interface ListFilterPopoverProps {
  * checkboxes. Used by the OCR Jobs / Documents lists.
  */
 export function ListFilterPopover({ groups, onClearAll }: ListFilterPopoverProps) {
-  const { t } = useI18n()
-  const hasActiveFilters = groups.some((g) => g.value)
+  const { t } = useI18n();
+  const hasActiveFilters = groups.some((g) => g.value);
 
   return (
     <Popover>
       <PopoverTrigger asChild>
         <Button variant="outline" size="sm" className="h-9 gap-1">
           <ListFilter className="h-3.5 w-3.5" />
-          <span className="sr-only sm:not-sr-only sm:whitespace-nowrap">{t('filter')}</span>
+          <span className="sr-only sm:not-sr-only sm:whitespace-nowrap">{t("filter")}</span>
           {hasActiveFilters && <span className="ml-0.5 h-1.5 w-1.5 rounded-full bg-primary" />}
         </Button>
       </PopoverTrigger>
       <PopoverContent align="end" className="w-56 p-0">
         <div className="p-3">
           <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-            {t('filter_by')}
+            {t("filter_by")}
           </p>
         </div>
 
@@ -56,10 +56,10 @@ export function ListFilterPopover({ groups, onClearAll }: ListFilterPopoverProps
                   <Checkbox
                     checked={!group.value}
                     onCheckedChange={(checked) => {
-                      if (checked) group.onChange(undefined)
+                      if (checked) group.onChange(undefined);
                     }}
                   />
-                  {group.allLabel ?? 'Todos'}
+                  {group.allLabel ?? "Todos"}
                 </label>
                 {group.options.map((option) => (
                   <label
@@ -91,12 +91,12 @@ export function ListFilterPopover({ groups, onClearAll }: ListFilterPopoverProps
                 onClick={onClearAll}
               >
                 <X className="mr-1 h-3 w-3" />
-                {t('clear_filters')}
+                {t("clear_filters")}
               </Button>
             </div>
           </>
         )}
       </PopoverContent>
     </Popover>
-  )
+  );
 }

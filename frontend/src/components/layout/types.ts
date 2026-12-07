@@ -1,43 +1,43 @@
 interface User {
-  name: string
-  email: string
-  avatar: string
+  name: string;
+  email: string;
+  avatar: string;
 }
 
 interface Team {
-  name: string
-  logo: React.ElementType
-  plan: string
+  name: string;
+  logo: React.ElementType;
+  plan: string;
 }
 
 interface BaseNavItem {
-  title: string
-  badge?: string
-  icon?: React.ElementType
-  permission?: string | string[]
+  title: string;
+  badge?: string;
+  icon?: React.ElementType;
+  permission?: string | string[];
 }
 
 type NavLink = BaseNavItem & {
-  url: string
-  items?: never
-}
+  url: string;
+  items?: never;
+};
 
 type NavCollapsible = BaseNavItem & {
-  items: (BaseNavItem & { url: string })[]
-  url?: never
-}
+  items: (BaseNavItem & { url: string })[];
+  url?: never;
+};
 
-type NavItem = NavCollapsible | NavLink
+type NavItem = NavCollapsible | NavLink;
 
 interface NavGroup {
-  title: string
-  items: NavItem[]
+  title: string;
+  items: NavItem[];
 }
 
 interface SidebarData {
-  user?: User
-  teams: Team[]
-  navGroups: NavGroup[]
+  user?: User;
+  teams: Team[];
+  navGroups: NavGroup[];
 }
 
-export type { SidebarData, NavGroup, NavItem, NavCollapsible, NavLink }
+export type { SidebarData, NavGroup, NavItem, NavCollapsible, NavLink };

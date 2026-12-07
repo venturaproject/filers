@@ -1,12 +1,12 @@
-import axiosRequest from "axios"
-import { axios } from "@/lib/axios"
-import { endpoints } from "@/lib/endpoints"
-import { assetUrl } from "@/lib/urls"
+import axiosRequest from "axios";
+import { axios } from "@/lib/axios";
+import { endpoints } from "@/lib/endpoints";
+import { assetUrl } from "@/lib/urls";
 
 interface UploaderOptions {
-  unique?: boolean
-  bucketId?: string
-  onUploadProgress?: (event: unknown) => void
+  unique?: boolean;
+  bucketId?: string;
+  onUploadProgress?: (event: unknown) => void;
 }
 
 function createImageUploader({
@@ -25,11 +25,11 @@ function createImageUploader({
         mimeType: file.type,
         contentLength: file.size,
       },
-    })
+    });
 
-    const url: string | undefined = response?.data?.url
-    const path: string | undefined = response?.data?.path ?? response?.data?.key
-    const headers: Record<string, string> | undefined = response?.data?.headers
+    const url: string | undefined = response?.data?.url;
+    const path: string | undefined = response?.data?.path ?? response?.data?.key;
+    const headers: Record<string, string> | undefined = response?.data?.headers;
 
     await axiosRequest.request({
       method: "PUT",
@@ -41,10 +41,10 @@ function createImageUploader({
         "Content-Disposition": `inline; filename="${file.name}"`,
         ...headers,
       },
-    })
+    });
 
-    return assetUrl(path ?? url)
-  }
+    return assetUrl(path ?? url);
+  };
 }
 
-export { createImageUploader }
+export { createImageUploader };

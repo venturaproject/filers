@@ -1,7 +1,7 @@
-import * as React from "react"
+import * as React from "react";
 
 const AppLayout = ({ children }: { children?: React.ReactNode }) => {
-  return <>{children}</>
-}
+  return <>{children}</>;
+};
 
-export { AppLayout }
+export { AppLayout };

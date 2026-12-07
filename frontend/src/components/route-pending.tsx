@@ -1,4 +1,4 @@
-import { Skeleton } from '@/components/ui/skeleton'
+import { Skeleton } from "@/components/ui/skeleton";
 
 export function RoutePending() {
   return (
@@ -25,5 +25,5 @@ export function RoutePending() {
         </div>
       </div>
     </div>
-  )
+  );
 }

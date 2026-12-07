@@ -1,7 +1,7 @@
-"use client"
+"use client";
 
-import { TrendingUp } from "lucide-react"
-import { CartesianGrid, Line, LineChart, XAxis } from "recharts"
+import { TrendingUp } from "lucide-react";
+import { CartesianGrid, Line, LineChart, XAxis } from "recharts";
 
 import {
   Card,
@@ -10,16 +10,16 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from "@/components/ui/card"
+} from "@/components/ui/card";
 import {
   ChartConfig,
   ChartContainer,
   ChartTooltip,
   ChartTooltipContent,
-} from "@/components/ui/chart"
-import { useI18n } from "@/i18n/context"
+} from "@/components/ui/chart";
+import { useI18n } from "@/i18n/context";
 
-export const description = "A multiple line chart"
+export const description = "A multiple line chart";
 
 const chartData = [
   { month: "enero", desktop: 186, mobile: 80 },
@@ -28,7 +28,7 @@ const chartData = [
   { month: "abril", desktop: 73, mobile: 190 },
   { month: "mayo", desktop: 209, mobile: 130 },
   { month: "junio", desktop: 214, mobile: 140 },
-]
+];
 
 const chartConfig = {
   desktop: {
@@ -39,16 +39,16 @@ const chartConfig = {
     label: "Móvil",
     color: "hsl(var(--chart-2))",
   },
-} satisfies ChartConfig
+} satisfies ChartConfig;
 
 export function LineChartMultiple() {
-  const { t } = useI18n()
+  const { t } = useI18n();
 
   return (
     <Card>
       <CardHeader>
-        <CardTitle>{t('line_chart_multiple_title')}</CardTitle>
-        <CardDescription>{t('date_range_jan_june', { year: '2024' })}</CardDescription>
+        <CardTitle>{t("line_chart_multiple_title")}</CardTitle>
+        <CardDescription>{t("date_range_jan_june", { year: "2024" })}</CardDescription>
       </CardHeader>
       <CardContent>
         <ChartContainer config={chartConfig}>
@@ -90,14 +90,15 @@ export function LineChartMultiple() {
         <div className="flex w-full items-start gap-2 text-sm">
           <div className="grid gap-2">
             <div className="flex items-center gap-2 font-medium leading-none">
-              {t('trending_up_this_month', { percentage: '5.2%' })} <TrendingUp className="h-4 w-4" />
+              {t("trending_up_this_month", { percentage: "5.2%" })}{" "}
+              <TrendingUp className="h-4 w-4" />
             </div>
             <div className="flex items-center gap-2 leading-none text-muted-foreground">
-              {t('chart_visitors_description')}
+              {t("chart_visitors_description")}
             </div>
           </div>
         </div>
       </CardFooter>
     </Card>
-  )
+  );
 }

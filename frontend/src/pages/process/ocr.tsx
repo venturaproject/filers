@@ -1,21 +1,15 @@
-import { useState } from 'react'
-import { useMutation } from '@tanstack/react-query'
-import { AuthenticatedLayout } from '@/layouts'
-import { Main } from '@/components/layout'
-import { Button } from '@/components/ui/button'
-import { Badge } from '@/components/ui/badge'
-import { Input } from '@/components/ui/input'
-import { Label } from '@/components/ui/label'
-import { Textarea } from '@/components/ui/textarea'
-import { Checkbox } from '@/components/ui/checkbox'
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card'
+import { useState } from "react";
+import { useMutation } from "@tanstack/react-query";
+import { AuthenticatedLayout } from "@/layouts";
+import { Main } from "@/components/layout";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import {
   Table,
   TableBody,
@@ -23,20 +17,20 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from '@/components/ui/table'
-import { AlertCircle, Loader2, ScanText, Sparkles } from 'lucide-react'
-import { FileDropzone } from '@/components/file-dropzone'
-import { ocrApi, type ExtractResult, type OcrResult } from '@/services/ocr-api'
+} from "@/components/ui/table";
+import { AlertCircle, Loader2, ScanText, Sparkles } from "lucide-react";
+import { FileDropzone } from "@/components/file-dropzone";
+import { ocrApi, type ExtractResult, type OcrResult } from "@/services/ocr-api";
 
-type ApiErrorLike = { response?: { status?: number; data?: { error?: string } } }
+type ApiErrorLike = { response?: { status?: number; data?: { error?: string } } };
 
 /** The API's `{ error: "..." }` body, translated for the common cases. */
 function friendlyError(error: unknown, fallback: string): string {
-  const err = error as ApiErrorLike
+  const err = error as ApiErrorLike;
   if (err?.response?.status === 503) {
-    return 'La IA no está configurada en este servidor (falta OCR_LLM_API_KEY en el entorno).'
+    return "La IA no está configurada en este servidor (falta OCR_LLM_API_KEY en el entorno).";
   }
-  return err?.response?.data?.error ?? fallback
+  return err?.response?.data?.error ?? fallback;
 }
 
 function ErrorBox({ message }: { message: string }) {
@@ -45,30 +39,30 @@ function ErrorBox({ message }: { message: string }) {
       <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
       <span>{message}</span>
     </div>
-  )
+  );
 }
 
-function UsageBadges({ usage }: { usage: OcrResult['usage'] }) {
-  if (!usage) return null
+function UsageBadges({ usage }: { usage: OcrResult["usage"] }) {
+  if (!usage) return null;
   return (
     <>
-      <Badge variant="outline">{usage.prompt_tokens.toLocaleString('es-ES')} prompt</Badge>
-      <Badge variant="outline">{usage.completion_tokens.toLocaleString('es-ES')} respuesta</Badge>
-      <Badge variant="outline">{usage.total_tokens.toLocaleString('es-ES')} tokens totales</Badge>
+      <Badge variant="outline">{usage.prompt_tokens.toLocaleString("es-ES")} prompt</Badge>
+      <Badge variant="outline">{usage.completion_tokens.toLocaleString("es-ES")} respuesta</Badge>
+      <Badge variant="outline">{usage.total_tokens.toLocaleString("es-ES")} tokens totales</Badge>
     </>
-  )
+  );
 }
 
 // ── OCR tab ───────────────────────────────────────────────────────────────────
 
 function OcrTab() {
-  const [files, setFiles] = useState<File[]>([])
-  const [prompt, setPrompt] = useState('')
-  const file = files[0] ?? null
+  const [files, setFiles] = useState<File[]>([]);
+  const [prompt, setPrompt] = useState("");
+  const file = files[0] ?? null;
 
   const run = useMutation({
     mutationFn: () => ocrApi.ocr(file as File, prompt),
-  })
+  });
 
   return (
     <div className="grid gap-6">
@@ -77,8 +71,8 @@ function OcrTab() {
           <FileDropzone
             value={files}
             onChange={(f) => {
-              setFiles(f)
-              run.reset()
+              setFiles(f);
+              run.reset();
             }}
             accept="image/png,image/jpeg,image/gif,image/webp"
             multiple={false}
@@ -103,15 +97,19 @@ function OcrTab() {
             className="gap-2"
           >
             {run.isPending ? (
-              <><Loader2 className="h-4 w-4 animate-spin" /> Leyendo imagen…</>
+              <>
+                <Loader2 className="h-4 w-4 animate-spin" /> Leyendo imagen…
+              </>
             ) : (
-              <><ScanText className="h-4 w-4" /> Extraer texto</>
+              <>
+                <ScanText className="h-4 w-4" /> Extraer texto
+              </>
             )}
           </Button>
         </CardContent>
       </Card>
 
-      {run.isError && <ErrorBox message={friendlyError(run.error, 'No se pudo leer la imagen.')} />}
+      {run.isError && <ErrorBox message={friendlyError(run.error, "No se pudo leer la imagen.")} />}
 
       {run.data && (
         <Card>
@@ -124,31 +122,33 @@ function OcrTab() {
           </CardHeader>
           <CardContent>
             <pre className="max-h-96 overflow-auto whitespace-pre-wrap rounded-md bg-muted p-4 text-sm">
-              {run.data.text || '(sin texto)'}
+              {run.data.text || "(sin texto)"}
             </pre>
           </CardContent>
         </Card>
       )}
     </div>
-  )
+  );
 }
 
 // ── Extract tab ───────────────────────────────────────────────────────────────
 
-const DEFAULT_FIELDS = 'name, quantity, unit_price, total'
+const DEFAULT_FIELDS = "name, quantity, unit_price, total";
 
-function ItemsTable({ items }: { items: ExtractResult['items'] }) {
+function ItemsTable({ items }: { items: ExtractResult["items"] }) {
   if (items.length === 0) {
-    return <p className="text-sm text-muted-foreground">No se encontró ningún elemento.</p>
+    return <p className="text-sm text-muted-foreground">No se encontró ningún elemento.</p>;
   }
-  const columns = Array.from(new Set(items.flatMap((it) => Object.keys(it))))
+  const columns = Array.from(new Set(items.flatMap((it) => Object.keys(it))));
   return (
     <div className="max-h-96 overflow-auto rounded-md border">
       <Table>
         <TableHeader>
           <TableRow>
             {columns.map((c) => (
-              <TableHead key={c} className="whitespace-nowrap">{c}</TableHead>
+              <TableHead key={c} className="whitespace-nowrap">
+                {c}
+              </TableHead>
             ))}
           </TableRow>
         </TableHeader>
@@ -169,27 +169,27 @@ function ItemsTable({ items }: { items: ExtractResult['items'] }) {
         </TableBody>
       </Table>
     </div>
-  )
+  );
 }
 
 function ExtractTab() {
-  const [files, setFiles] = useState<File[]>([])
-  const [instruction, setInstruction] = useState('')
-  const [fields, setFields] = useState(DEFAULT_FIELDS)
-  const [redactPii, setRedactPii] = useState(false)
-  const file = files[0] ?? null
+  const [files, setFiles] = useState<File[]>([]);
+  const [instruction, setInstruction] = useState("");
+  const [fields, setFields] = useState(DEFAULT_FIELDS);
+  const [redactPii, setRedactPii] = useState(false);
+  const file = files[0] ?? null;
 
   const run = useMutation({
     mutationFn: () =>
       ocrApi.extract(file as File, {
         instruction: instruction.trim() || undefined,
         fields: fields
-          .split(',')
+          .split(",")
           .map((f) => f.trim())
           .filter(Boolean),
         redact_pii: redactPii,
       }),
-  })
+  });
 
   return (
     <div className="grid gap-6">
@@ -198,8 +198,8 @@ function ExtractTab() {
           <FileDropzone
             value={files}
             onChange={(f) => {
-              setFiles(f)
-              run.reset()
+              setFiles(f);
+              run.reset();
             }}
             accept="application/pdf,.pdf"
             multiple={false}
@@ -242,16 +242,20 @@ function ExtractTab() {
             className="gap-2"
           >
             {run.isPending ? (
-              <><Loader2 className="h-4 w-4 animate-spin" /> Extrayendo…</>
+              <>
+                <Loader2 className="h-4 w-4 animate-spin" /> Extrayendo…
+              </>
             ) : (
-              <><Sparkles className="h-4 w-4" /> Extraer datos</>
+              <>
+                <Sparkles className="h-4 w-4" /> Extraer datos
+              </>
             )}
           </Button>
         </CardContent>
       </Card>
 
       {run.isError && (
-        <ErrorBox message={friendlyError(run.error, 'No se pudo extraer del PDF.')} />
+        <ErrorBox message={friendlyError(run.error, "No se pudo extraer del PDF.")} />
       )}
 
       {run.data && (
@@ -277,7 +281,7 @@ function ExtractTab() {
         </Card>
       )}
     </div>
-  )
+  );
 }
 
 // ── Page ──────────────────────────────────────────────────────────────────────
@@ -300,8 +304,11 @@ export default function OcrPage() {
             <p className="mt-1 text-muted-foreground">
               Prueba rápida de los endpoints con LLM: transcribe una imagen o extrae datos
               estructurados de un PDF. Requiere <code>OCR_LLM_API_KEY</code> configurada en el
-              servidor. Toda la actividad real queda registrada en{' '}
-              <a href="/admin/jobs" className="underline underline-offset-2">Procesamientos</a>.
+              servidor. Toda la actividad real queda registrada en{" "}
+              <a href="/admin/jobs" className="underline underline-offset-2">
+                Procesamientos
+              </a>
+              .
             </p>
           </div>
 
@@ -320,5 +327,5 @@ export default function OcrPage() {
         </div>
       </Main>
     </AuthenticatedLayout>
-  )
+  );
 }

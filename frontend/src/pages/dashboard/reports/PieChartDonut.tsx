@@ -1,8 +1,8 @@
-"use client"
+"use client";
 
-import * as React from "react"
-import { TrendingUp } from "lucide-react"
-import { Label, Pie, PieChart } from "recharts"
+import * as React from "react";
+import { TrendingUp } from "lucide-react";
+import { Label, Pie, PieChart } from "recharts";
 
 import {
   Card,
@@ -11,16 +11,16 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from "@/components/ui/card"
+} from "@/components/ui/card";
 import {
   ChartConfig,
   ChartContainer,
   ChartTooltip,
   ChartTooltipContent,
-} from "@/components/ui/chart"
-import { useI18n } from "@/i18n/context"
+} from "@/components/ui/chart";
+import { useI18n } from "@/i18n/context";
 
-export const description = "A donut chart with text"
+export const description = "A donut chart with text";
 
 const chartData = [
   { browser: "chrome", visitors: 275, fill: "var(--color-chrome)" },
@@ -28,7 +28,7 @@ const chartData = [
   { browser: "firefox", visitors: 287, fill: "var(--color-firefox)" },
   { browser: "edge", visitors: 173, fill: "var(--color-edge)" },
   { browser: "other", visitors: 190, fill: "var(--color-other)" },
-]
+];
 
 const chartConfig = {
   visitors: {
@@ -54,30 +54,24 @@ const chartConfig = {
     label: "Otro",
     color: "hsl(var(--chart-5))",
   },
-} satisfies ChartConfig
+} satisfies ChartConfig;
 
 export function PieChartDonut() {
-  const { t } = useI18n()
+  const { t } = useI18n();
   const totalVisitors = React.useMemo(() => {
-    return chartData.reduce((acc, curr) => acc + curr.visitors, 0)
-  }, [])
+    return chartData.reduce((acc, curr) => acc + curr.visitors, 0);
+  }, []);
 
   return (
     <Card className="flex flex-col">
       <CardHeader className="items-center pb-0">
-        <CardTitle>{t('pie_chart_donut_title')}</CardTitle>
-        <CardDescription>{t('date_range_jan_june', { year: '2024' })}</CardDescription>
+        <CardTitle>{t("pie_chart_donut_title")}</CardTitle>
+        <CardDescription>{t("date_range_jan_june", { year: "2024" })}</CardDescription>
       </CardHeader>
       <CardContent className="flex-1 pb-0">
-        <ChartContainer
-          config={chartConfig}
-          className="mx-auto aspect-square max-h-[250px]"
-        >
+        <ChartContainer config={chartConfig} className="mx-auto aspect-square max-h-[250px]">
           <PieChart>
-            <ChartTooltip
-              cursor={false}
-              content={<ChartTooltipContent hideLabel />}
-            />
+            <ChartTooltip cursor={false} content={<ChartTooltipContent hideLabel />} />
             <Pie
               data={chartData}
               dataKey="visitors"
@@ -107,10 +101,10 @@ export function PieChartDonut() {
                           y={(viewBox.cy || 0) + 24}
                           className="fill-muted-foreground"
                         >
-                          {t('visitors')}
+                          {t("visitors")}
                         </tspan>
                       </text>
-                    )
+                    );
                   }
                 }}
               />
@@ -120,12 +114,10 @@ export function PieChartDonut() {
       </CardContent>
       <CardFooter className="flex-col gap-2 text-sm">
         <div className="flex items-center gap-2 font-medium leading-none">
-          {t('trending_up_this_month', { percentage: '5.2%' })} <TrendingUp className="h-4 w-4" />
+          {t("trending_up_this_month", { percentage: "5.2%" })} <TrendingUp className="h-4 w-4" />
         </div>
-        <div className="leading-none text-muted-foreground">
-          {t('chart_visitors_description')}
-        </div>
+        <div className="leading-none text-muted-foreground">{t("chart_visitors_description")}</div>
       </CardFooter>
     </Card>
-  )
+  );
 }

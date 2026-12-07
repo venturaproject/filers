@@ -1,7 +1,7 @@
-import { GalleryVerticalEnd } from "lucide-react"
+import { GalleryVerticalEnd } from "lucide-react";
 
-import { LoginForm } from "@/components/login-form"
-import { Providers } from "@/providers"
+import { LoginForm } from "@/components/login-form";
+import { Providers } from "@/providers";
 
 export default function LoginPage() {
   return (
@@ -18,5 +18,5 @@ export default function LoginPage() {
         </div>
       </div>
     </Providers>
-  )
+  );
 }

@@ -9,94 +9,94 @@ import {
   IconUpload,
   IconUserCog,
   IconUsers,
-} from '@tabler/icons-react'
-import { type SidebarData } from '../types'
-import FilersLogo from '../filers-logo'
-import { useI18n } from '@/i18n/context'
+} from "@tabler/icons-react";
+import { type SidebarData } from "../types";
+import FilersLogo from "../filers-logo";
+import { useI18n } from "@/i18n/context";
 
 export const DynamicSidebarData = () => {
-  const { t } = useI18n()
+  const { t } = useI18n();
 
   const sidebarData: SidebarData = {
     teams: [
       {
-        name: 'Filers',
+        name: "Filers",
         logo: FilersLogo,
-        plan: 'File Processing API',
+        plan: "File Processing API",
       },
     ],
     navGroups: [
       {
-        title: t('general'),
+        title: t("general"),
         items: [
           {
-            title: t('dashboard'),
-            url: '/admin',
+            title: t("dashboard"),
+            url: "/admin",
             icon: IconLayoutDashboard,
           },
         ],
       },
       {
-        title: 'Procesamiento',
+        title: "Procesamiento",
         items: [
           {
-            title: 'Procesar archivo',
-            url: '/admin/process',
+            title: "Procesar archivo",
+            url: "/admin/process",
             icon: IconUpload,
-            permission: 'files.process',
+            permission: "files.process",
           },
           {
-            title: 'Procesamientos',
-            url: '/admin/jobs',
+            title: "Procesamientos",
+            url: "/admin/jobs",
             icon: IconChecklist,
-            permission: 'files.batch',
+            permission: "files.batch",
           },
           {
-            title: 'Probar OCR / IA',
-            url: '/admin/ocr',
+            title: "Probar OCR / IA",
+            url: "/admin/ocr",
             icon: IconSparkles,
-            permission: 'files.process',
+            permission: "files.process",
           },
         ],
       },
       {
-        title: t('access_control'),
+        title: t("access_control"),
         items: [
           {
             // Roles and Permissions live as tabs inside this page
             // (see AccessControlTabs), not as separate nav entries.
-            title: t('users'),
-            url: '/admin/users',
+            title: t("users"),
+            url: "/admin/users",
             icon: IconUsers,
-            permission: ['users.view', 'roles.view', 'permissions.view'],
+            permission: ["users.view", "roles.view", "permissions.view"],
           },
         ],
       },
       {
-        title: t('others'),
+        title: t("others"),
         items: [
           {
-            title: t('configuration'),
+            title: t("configuration"),
             icon: IconSettings,
             items: [
               {
-                title: t('profile'),
-                url: '/admin/settings',
+                title: t("profile"),
+                url: "/admin/settings",
                 icon: IconUserCog,
               },
               {
-                title: t('appearance'),
-                url: '/admin/settings/appearance',
+                title: t("appearance"),
+                url: "/admin/settings/appearance",
                 icon: IconPalette,
               },
               {
-                title: t('notifications'),
-                url: '/admin/settings/notifications',
+                title: t("notifications"),
+                url: "/admin/settings/notifications",
                 icon: IconNotification,
               },
               {
-                title: t('display'),
-                url: '/admin/settings/display',
+                title: t("display"),
+                url: "/admin/settings/display",
                 icon: IconBrowserCheck,
               },
             ],

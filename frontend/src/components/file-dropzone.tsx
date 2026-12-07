@@ -1,22 +1,22 @@
-import { useCallback, useRef, useState } from 'react'
-import { FileSpreadsheet, UploadCloud, X } from 'lucide-react'
-import { cn } from '@/lib/utils'
-import { Button } from '@/components/ui/button'
+import { useCallback, useRef, useState } from "react";
+import { FileSpreadsheet, UploadCloud, X } from "lucide-react";
+import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
 
 interface FileDropzoneProps {
-  value: File[]
-  onChange: (files: File[]) => void
-  accept?: string
-  multiple?: boolean
-  maxSizeMb?: number
-  disabled?: boolean
-  hint?: string
+  value: File[];
+  onChange: (files: File[]) => void;
+  accept?: string;
+  multiple?: boolean;
+  maxSizeMb?: number;
+  disabled?: boolean;
+  hint?: string;
 }
 
 function formatBytes(n: number): string {
-  if (n < 1024) return `${n} B`
-  if (n < 1024 * 1024) return `${(n / 1024).toFixed(1)} KB`
-  return `${(n / 1024 / 1024).toFixed(1)} MB`
+  if (n < 1024) return `${n} B`;
+  if (n < 1024 * 1024) return `${(n / 1024).toFixed(1)} KB`;
+  return `${(n / 1024 / 1024).toFixed(1)} MB`;
 }
 
 /**
@@ -26,32 +26,32 @@ function formatBytes(n: number): string {
 export function FileDropzone({
   value,
   onChange,
-  accept = '.xlsx,.xls,.ods,.csv,.tsv',
+  accept = ".xlsx,.xls,.ods,.csv,.tsv",
   multiple = true,
   maxSizeMb = 100,
   disabled = false,
-  hint = 'XLSX · XLS · ODS · CSV · TSV',
+  hint = "XLSX · XLS · ODS · CSV · TSV",
 }: FileDropzoneProps) {
-  const inputRef = useRef<HTMLInputElement>(null)
-  const [dragActive, setDragActive] = useState(false)
-  const [error, setError] = useState<string | null>(null)
+  const inputRef = useRef<HTMLInputElement>(null);
+  const [dragActive, setDragActive] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   const addFiles = useCallback(
     (incoming: FileList | null) => {
-      if (!incoming || incoming.length === 0) return
-      const list = Array.from(incoming)
-      const tooBig = list.find((f) => f.size > maxSizeMb * 1024 * 1024)
+      if (!incoming || incoming.length === 0) return;
+      const list = Array.from(incoming);
+      const tooBig = list.find((f) => f.size > maxSizeMb * 1024 * 1024);
       if (tooBig) {
-        setError(`"${tooBig.name}" supera el límite de ${maxSizeMb} MB`)
-        return
+        setError(`"${tooBig.name}" supera el límite de ${maxSizeMb} MB`);
+        return;
       }
-      setError(null)
-      onChange(multiple ? [...value, ...list] : list.slice(0, 1))
+      setError(null);
+      onChange(multiple ? [...value, ...list] : list.slice(0, 1));
     },
     [value, onChange, multiple, maxSizeMb],
-  )
+  );
 
-  const open = () => !disabled && inputRef.current?.click()
+  const open = () => !disabled && inputRef.current?.click();
 
   return (
     <div className="space-y-3">
@@ -61,37 +61,37 @@ export function FileDropzone({
         aria-disabled={disabled}
         onClick={open}
         onKeyDown={(e) => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault()
-            open()
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            open();
           }
         }}
         onDragOver={(e) => {
-          e.preventDefault()
-          if (!disabled) setDragActive(true)
+          e.preventDefault();
+          if (!disabled) setDragActive(true);
         }}
         onDragLeave={(e) => {
-          e.preventDefault()
-          setDragActive(false)
+          e.preventDefault();
+          setDragActive(false);
         }}
         onDrop={(e) => {
-          e.preventDefault()
-          setDragActive(false)
-          if (!disabled) addFiles(e.dataTransfer.files)
+          e.preventDefault();
+          setDragActive(false);
+          if (!disabled) addFiles(e.dataTransfer.files);
         }}
         className={cn(
-          'flex flex-col items-center justify-center gap-2 rounded-lg border-2 border-dashed px-6 py-10 text-center transition-colors',
-          'cursor-pointer hover:bg-muted/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-          dragActive ? 'border-primary bg-primary/5' : 'border-input',
-          disabled && 'pointer-events-none opacity-60',
+          "flex flex-col items-center justify-center gap-2 rounded-lg border-2 border-dashed px-6 py-10 text-center transition-colors",
+          "cursor-pointer hover:bg-muted/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+          dragActive ? "border-primary bg-primary/5" : "border-input",
+          disabled && "pointer-events-none opacity-60",
         )}
       >
         <UploadCloud
-          className={cn('h-8 w-8', dragActive ? 'text-primary' : 'text-muted-foreground')}
+          className={cn("h-8 w-8", dragActive ? "text-primary" : "text-muted-foreground")}
         />
         <div className="text-sm">
-          <span className="font-medium text-foreground">Arrastra archivos aquí</span>{' '}
-          o haz clic para elegir
+          <span className="font-medium text-foreground">Arrastra archivos aquí</span> o haz clic
+          para elegir
         </div>
         <p className="text-xs text-muted-foreground">
           {hint} — hasta {maxSizeMb} MB
@@ -104,8 +104,8 @@ export function FileDropzone({
           multiple={multiple}
           disabled={disabled}
           onChange={(e) => {
-            addFiles(e.target.files)
-            e.target.value = ''
+            addFiles(e.target.files);
+            e.target.value = "";
           }}
         />
       </div>
@@ -137,5 +137,5 @@ export function FileDropzone({
         </ul>
       )}
     </div>
-  )
+  );
 }

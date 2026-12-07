@@ -1,23 +1,23 @@
-import { useState } from 'react'
-import { useMutation, useQuery } from '@tanstack/react-query'
-import { useSearchParams } from 'react-router-dom'
-import { getCoreRowModel, useReactTable } from '@tanstack/react-table'
-import { AuthenticatedLayout } from '@/layouts'
-import { Main } from '@/components/layout'
-import { MetricStatCard } from '@/components/metric-stat-card'
-import { DataTable, DataTablePagination, DataTableViewOptions } from '@/components/data-table'
-import { ListFilterPopover } from '@/components/list-filter-popover'
-import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
-import { Badge } from '@/components/ui/badge'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { useState } from "react";
+import { useMutation, useQuery } from "@tanstack/react-query";
+import { useSearchParams } from "react-router-dom";
+import { getCoreRowModel, useReactTable } from "@tanstack/react-table";
+import { AuthenticatedLayout } from "@/layouts";
+import { Main } from "@/components/layout";
+import { MetricStatCard } from "@/components/metric-stat-card";
+import { DataTable, DataTablePagination, DataTableViewOptions } from "@/components/data-table";
+import { ListFilterPopover } from "@/components/list-filter-popover";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Badge } from "@/components/ui/badge";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
   Sheet,
   SheetContent,
   SheetDescription,
   SheetHeader,
   SheetTitle,
-} from '@/components/ui/sheet'
+} from "@/components/ui/sheet";
 import {
   Table,
   TableBody,
@@ -25,7 +25,7 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from '@/components/ui/table'
+} from "@/components/ui/table";
 import {
   CheckCircle2,
   Clock,
@@ -35,16 +35,11 @@ import {
   RefreshCw,
   X,
   XCircle,
-} from 'lucide-react'
-import { useI18n } from '@/i18n/context'
-import { useTableFilters } from '@/hooks/use-table-filters'
-import { useColumnReorder } from '@/hooks/use-column-reorder'
-import {
-  filesApi,
-  type JobOrigin,
-  type JobStatus,
-  type JobSummary,
-} from '@/services/files-api'
+} from "lucide-react";
+import { useI18n } from "@/i18n/context";
+import { useTableFilters } from "@/hooks/use-table-filters";
+import { useColumnReorder } from "@/hooks/use-column-reorder";
+import { filesApi, type JobOrigin, type JobStatus, type JobSummary } from "@/services/files-api";
 import {
   KIND_LABEL,
   OPERATION_LABEL,
@@ -53,25 +48,25 @@ import {
   buildJobsColumns,
   formatDuration,
   jobColumnLabels,
-} from './jobs-columns'
-import { JobStatusBadge, OutcomeBadge } from './status-badge'
+} from "./jobs-columns";
+import { JobStatusBadge, OutcomeBadge } from "./status-badge";
 
 interface JobFilters {
-  search?: string
-  status?: string
-  origin?: string
-  operation?: string
-  page?: string
-  per_page?: string
-  [key: string]: string | undefined
+  search?: string;
+  status?: string;
+  origin?: string;
+  operation?: string;
+  page?: string;
+  per_page?: string;
+  [key: string]: string | undefined;
 }
 
 export default function JobsPage() {
-  const { t } = useI18n()
-  const [searchParams] = useSearchParams()
-  const urlFilters = Object.fromEntries(searchParams.entries()) as JobFilters
+  const { t } = useI18n();
+  const [searchParams] = useSearchParams();
+  const urlFilters = Object.fromEntries(searchParams.entries()) as JobFilters;
 
-  const [selected, setSelected] = useState<string | null>(null)
+  const [selected, setSelected] = useState<string | null>(null);
 
   const {
     filters,
@@ -82,16 +77,16 @@ export default function JobsPage() {
     handlePerPageChange,
     perPage,
   } = useTableFilters<JobFilters>({
-    basePath: '/admin/jobs',
+    basePath: "/admin/jobs",
     initialFilters: urlFilters,
     initialPerPage: Number(urlFilters.per_page) || 20,
-  })
+  });
 
-  const page = Number(urlFilters.page) || 1
-  const currentPerPage = Number(urlFilters.per_page) || perPage
+  const page = Number(urlFilters.page) || 1;
+  const currentPerPage = Number(urlFilters.per_page) || perPage;
 
   const jobsQuery = useQuery({
-    queryKey: ['batch-jobs', urlFilters],
+    queryKey: ["batch-jobs", urlFilters],
     queryFn: () =>
       filesApi.listJobs({
         page,
@@ -102,32 +97,32 @@ export default function JobsPage() {
         search: urlFilters.search,
       }),
     refetchInterval: (query) =>
-      query.state.data?.data.some((j) => j.status === 'pending' || j.status === 'running')
+      query.state.data?.data.some((j) => j.status === "pending" || j.status === "running")
         ? 2500
         : false,
-  })
+  });
 
   const detailQuery = useQuery({
-    queryKey: ['batch-job', selected],
+    queryKey: ["batch-job", selected],
     queryFn: () => filesApi.getJob(selected as string),
     enabled: !!selected,
     refetchInterval: (query) =>
-      query.state.data && ['pending', 'running'].includes(query.state.data.status) ? 2000 : false,
-  })
+      query.state.data && ["pending", "running"].includes(query.state.data.status) ? 2000 : false,
+  });
 
   const downloadResult = useMutation({
     mutationFn: (name: string) => filesApi.downloadJobResult(selected as string, name),
-  })
+  });
 
-  const list = jobsQuery.data
-  const jobs: JobSummary[] = list?.data ?? []
-  const stats = list?.stats
-  const total = list?.total ?? 0
-  const lastPage = list?.last_page ?? 1
+  const list = jobsQuery.data;
+  const jobs: JobSummary[] = list?.data ?? [];
+  const stats = list?.stats;
+  const total = list?.total ?? 0;
+  const lastPage = list?.last_page ?? 1;
 
-  const columns = buildJobsColumns()
+  const columns = buildJobsColumns();
   const { columnOrder, columnVisibility, setColumnVisibility, handleDragStart, handleDrop } =
-    useColumnReorder(columns.map((c) => c.id as string))
+    useColumnReorder(columns.map((c) => c.id as string));
 
   const table = useReactTable({
     data: jobs,
@@ -136,17 +131,16 @@ export default function JobsPage() {
     onColumnOrderChange: () => {},
     onColumnVisibilityChange: setColumnVisibility,
     getCoreRowModel: getCoreRowModel(),
-  })
+  });
 
-  const job = detailQuery.data
+  const job = detailQuery.data;
 
   const resultsQuery = useQuery({
-    queryKey: ['batch-job-results', selected],
+    queryKey: ["batch-job-results", selected],
     queryFn: () => filesApi.jobResults(selected as string),
-    enabled: !!selected && job?.kind === 'batch',
-    refetchInterval: () =>
-      job && !['completed', 'failed'].includes(job.status) ? 3000 : false,
-  })
+    enabled: !!selected && job?.kind === "batch",
+    refetchInterval: () => (job && !["completed", "failed"].includes(job.status) ? 3000 : false),
+  });
 
   return (
     <AuthenticatedLayout title="Procesamientos">
@@ -156,8 +150,8 @@ export default function JobsPage() {
             <h2 className="text-2xl font-bold tracking-tight">Procesamientos</h2>
             <p className="text-muted-foreground">
               Trazabilidad de todas las llamadas a la API de procesamiento — parseos, perfilados,
-              validaciones, conversiones, transformaciones y trabajos en lote. Haz clic en una
-              fila para ver el detalle por archivo.
+              validaciones, conversiones, transformaciones y trabajos en lote. Haz clic en una fila
+              para ver el detalle por archivo.
             </p>
           </div>
 
@@ -180,7 +174,7 @@ export default function JobsPage() {
               title="Completados"
               value={stats?.completed ?? 0}
               subtitle={
-                stats?.avg_ms ? `duración media ${formatDuration(stats.avg_ms)}` : 'Sin datos'
+                stats?.avg_ms ? `duración media ${formatDuration(stats.avg_ms)}` : "Sin datos"
               }
               icon={CheckCircle2}
               sparklineColor="#10b981"
@@ -204,7 +198,7 @@ export default function JobsPage() {
                 <div className="flex flex-wrap items-center gap-2">
                   <div className="relative">
                     <Input
-                      placeholder={t('filter_placeholder') || 'Buscar…'}
+                      placeholder={t("filter_placeholder") || "Buscar…"}
                       value={searchTerm}
                       onChange={(e) => handleSearch(e.target.value)}
                       className="w-64 pr-9"
@@ -215,7 +209,7 @@ export default function JobsPage() {
                         variant="ghost"
                         size="icon"
                         className="absolute right-1 top-1/2 h-7 w-7 -translate-y-1/2 text-muted-foreground"
-                        onClick={() => handleSearch('')}
+                        onClick={() => handleSearch("")}
                       >
                         <X className="h-4 w-4" />
                       </Button>
@@ -224,38 +218,38 @@ export default function JobsPage() {
                   <ListFilterPopover
                     groups={[
                       {
-                        key: 'status',
-                        label: 'Estado',
-                        allLabel: 'Todos los estados',
+                        key: "status",
+                        label: "Estado",
+                        allLabel: "Todos los estados",
                         value: urlFilters.status,
-                        options: (['pending', 'running', 'completed', 'failed'] as JobStatus[]).map(
+                        options: (["pending", "running", "completed", "failed"] as JobStatus[]).map(
                           (s) => ({ value: s, label: STATUS_LABEL[s] }),
                         ),
                         onChange: (v) =>
-                          navigateFilters({ ...filters, status: v || undefined, page: '1' }),
+                          navigateFilters({ ...filters, status: v || undefined, page: "1" }),
                       },
                       {
-                        key: 'origin',
-                        label: 'Origen',
-                        allLabel: 'Todos los orígenes',
+                        key: "origin",
+                        label: "Origen",
+                        allLabel: "Todos los orígenes",
                         value: urlFilters.origin,
                         options: (
-                          ['admin', 'api_key', 'oauth_client', 'service'] as JobOrigin[]
+                          ["admin", "api_key", "oauth_client", "service"] as JobOrigin[]
                         ).map((o) => ({ value: o, label: ORIGIN_LABEL[o] })),
                         onChange: (v) =>
-                          navigateFilters({ ...filters, origin: v || undefined, page: '1' }),
+                          navigateFilters({ ...filters, origin: v || undefined, page: "1" }),
                       },
                       {
-                        key: 'operation',
-                        label: 'Operación',
-                        allLabel: 'Todas las operaciones',
+                        key: "operation",
+                        label: "Operación",
+                        allLabel: "Todas las operaciones",
                         value: urlFilters.operation,
                         options: Object.entries(OPERATION_LABEL).map(([value, label]) => ({
                           value,
                           label,
                         })),
                         onChange: (v) =>
-                          navigateFilters({ ...filters, operation: v || undefined, page: '1' }),
+                          navigateFilters({ ...filters, operation: v || undefined, page: "1" }),
                       },
                     ]}
                     onClearAll={() =>
@@ -264,7 +258,7 @@ export default function JobsPage() {
                         status: undefined,
                         origin: undefined,
                         operation: undefined,
-                        page: '1',
+                        page: "1",
                       })
                     }
                   />
@@ -287,7 +281,7 @@ export default function JobsPage() {
                 <DataTable
                   table={table}
                   colCount={columns.length}
-                  emptyMessage={jobsQuery.isLoading ? 'Cargando…' : 'Sin trabajos todavía'}
+                  emptyMessage={jobsQuery.isLoading ? "Cargando…" : "Sin trabajos todavía"}
                   onDragStart={handleDragStart}
                   onDrop={handleDrop}
                   fixedColumnIds={[]}
@@ -351,12 +345,13 @@ export default function JobsPage() {
                     <dt className="text-muted-foreground">Archivos</dt>
                     <dd>
                       {job.files_processed} ok
-                      {job.files_failed > 0 && ` · ${job.files_failed} con error`} / {job.files_total}
+                      {job.files_failed > 0 && ` · ${job.files_failed} con error`} /{" "}
+                      {job.files_total}
                     </dd>
                   </div>
                   <div>
                     <dt className="text-muted-foreground">Filas totales</dt>
-                    <dd className="tabular-nums">{job.total_rows.toLocaleString('es-ES')}</dd>
+                    <dd className="tabular-nums">{job.total_rows.toLocaleString("es-ES")}</dd>
                   </div>
                   <div>
                     <dt className="text-muted-foreground">Duración</dt>
@@ -364,12 +359,12 @@ export default function JobsPage() {
                   </div>
                   <div>
                     <dt className="text-muted-foreground">Creado</dt>
-                    <dd>{new Date(job.created_at).toLocaleString('es-ES')}</dd>
+                    <dd>{new Date(job.created_at).toLocaleString("es-ES")}</dd>
                   </div>
                   {job.completed_at && (
                     <div>
                       <dt className="text-muted-foreground">Finalizado</dt>
-                      <dd>{new Date(job.completed_at).toLocaleString('es-ES')}</dd>
+                      <dd>{new Date(job.completed_at).toLocaleString("es-ES")}</dd>
                     </div>
                   )}
                 </dl>
@@ -380,7 +375,7 @@ export default function JobsPage() {
                   </p>
                 )}
 
-                {['pending', 'running'].includes(job.status) && (
+                {["pending", "running"].includes(job.status) && (
                   <p className="flex items-center gap-2 text-sm text-muted-foreground">
                     <Loader2 className="h-4 w-4 animate-spin" /> Procesando…
                   </p>
@@ -392,19 +387,19 @@ export default function JobsPage() {
                     <dl className="grid grid-cols-2 gap-x-4 gap-y-1 rounded-md border p-3 text-sm">
                       {(
                         [
-                          ['Abrir', 'open_ms'],
-                          ['Leer hoja / stream', 'read_ms'],
-                          ['Convertir celdas', 'convert_ms'],
-                          ['Parse total (reloj)', 'parse_ms'],
-                          ['Parse (CPU)', 'parse_cpu_ms'],
-                          ['Subida (red)', 'upload_ms'],
-                          ['Total extremo a extremo', 'total_ms'],
+                          ["Abrir", "open_ms"],
+                          ["Leer hoja / stream", "read_ms"],
+                          ["Convertir celdas", "convert_ms"],
+                          ["Parse total (reloj)", "parse_ms"],
+                          ["Parse (CPU)", "parse_cpu_ms"],
+                          ["Subida (red)", "upload_ms"],
+                          ["Total extremo a extremo", "total_ms"],
                         ] as const
                       ).map(([label, key]) => (
                         <div key={key} className="flex justify-between gap-2">
                           <dt className="text-muted-foreground">{label}</dt>
                           <dd className="font-mono tabular-nums">
-                            {job.results[0].timings![key].toLocaleString('es-ES')} ms
+                            {job.results[0].timings![key].toLocaleString("es-ES")} ms
                           </dd>
                         </div>
                       ))}
@@ -438,20 +433,19 @@ export default function JobsPage() {
                                 )}
                               </TableCell>
                               <TableCell className="text-right tabular-nums">
-                                {r.rows.toLocaleString('es-ES')}
+                                {r.rows.toLocaleString("es-ES")}
                               </TableCell>
                               <TableCell className="text-right tabular-nums">{r.columns}</TableCell>
                               <TableCell className="text-right tabular-nums">
                                 {formatDuration(r.elapsed_ms)}
                                 {r.timings && (
                                   <span className="block text-xs font-normal text-muted-foreground">
-                                    CPU {r.timings.parse_cpu_ms} ms · leer{' '}
-                                    {r.timings.read_ms} ms
+                                    CPU {r.timings.parse_cpu_ms} ms · leer {r.timings.read_ms} ms
                                   </span>
                                 )}
                               </TableCell>
                               <TableCell>
-                                <OutcomeBadge ok={r.status === 'ok'} />
+                                <OutcomeBadge ok={r.status === "ok"} />
                               </TableCell>
                             </TableRow>
                           ))}
@@ -494,5 +488,5 @@ export default function JobsPage() {
         </SheetContent>
       </Sheet>
     </AuthenticatedLayout>
-  )
+  );
 }

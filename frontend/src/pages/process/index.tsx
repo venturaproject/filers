@@ -1,16 +1,10 @@
-import { useState } from 'react'
-import { useMutation } from '@tanstack/react-query'
-import { AuthenticatedLayout } from '@/layouts'
-import { Main } from '@/components/layout'
-import { Button } from '@/components/ui/button'
-import { Badge } from '@/components/ui/badge'
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card'
+import { useState } from "react";
+import { useMutation } from "@tanstack/react-query";
+import { AuthenticatedLayout } from "@/layouts";
+import { Main } from "@/components/layout";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import {
   Table,
   TableBody,
@@ -18,32 +12,32 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from '@/components/ui/table'
-import { AlertCircle, FileSpreadsheet, Loader2, Upload } from 'lucide-react'
-import { FileDropzone } from '@/components/file-dropzone'
-import { filesApi, type ParsedFile, type Timings } from '@/services/files-api'
+} from "@/components/ui/table";
+import { AlertCircle, FileSpreadsheet, Loader2, Upload } from "lucide-react";
+import { FileDropzone } from "@/components/file-dropzone";
+import { filesApi, type ParsedFile, type Timings } from "@/services/files-api";
 
-const PREVIEW_ROWS = 100
+const PREVIEW_ROWS = 100;
 
-const ms = (n: number) => `${n.toLocaleString('es-ES')} ms`
+const ms = (n: number) => `${n.toLocaleString("es-ES")} ms`;
 
 function TimingsCard({ timings: t }: { timings: Timings }) {
   // Wall time far above CPU time => the host was starved, not the parser.
-  const starved = t.parse_ms > t.parse_cpu_ms * 1.5 && t.parse_ms - t.parse_cpu_ms > 200
+  const starved = t.parse_ms > t.parse_cpu_ms * 1.5 && t.parse_ms - t.parse_cpu_ms > 200;
   const rows: [string, string, string?][] = [
-    ['Abrir archivo', ms(t.open_ms)],
-    ['Leer hoja / stream', ms(t.read_ms), 'descompresión + parseo (calamine)'],
-    ['Convertir celdas', ms(t.convert_ms), 'en paralelo (rayon)'],
-    ['Subida (red)', ms(t.upload_ms)],
-  ]
+    ["Abrir archivo", ms(t.open_ms)],
+    ["Leer hoja / stream", ms(t.read_ms), "descompresión + parseo (calamine)"],
+    ["Convertir celdas", ms(t.convert_ms), "en paralelo (rayon)"],
+    ["Subida (red)", ms(t.upload_ms)],
+  ];
 
   return (
     <Card>
       <CardHeader>
         <CardTitle className="text-base">Rendimiento</CardTitle>
         <CardDescription>
-          Procesado en <strong>{ms(t.parse_ms)}</strong> de reloj ·{' '}
-          <strong>{ms(t.parse_cpu_ms)}</strong> de CPU · total extremo a extremo{' '}
+          Procesado en <strong>{ms(t.parse_ms)}</strong> de reloj ·{" "}
+          <strong>{ms(t.parse_cpu_ms)}</strong> de CPU · total extremo a extremo{" "}
           <strong>{ms(t.total_ms)}</strong>
         </CardDescription>
       </CardHeader>
@@ -61,22 +55,21 @@ function TimingsCard({ timings: t }: { timings: Timings }) {
         </div>
         {starved && (
           <p className="rounded-md bg-amber-50 px-3 py-2 text-xs text-amber-800 dark:bg-amber-950/30 dark:text-amber-400">
-            El tiempo de reloj ({ms(t.parse_ms)}) supera con mucho el de CPU (
-            {ms(t.parse_cpu_ms)}): la máquina estaba saturada. El trabajo real son
-            ~{ms(t.parse_cpu_ms)}.
+            El tiempo de reloj ({ms(t.parse_ms)}) supera con mucho el de CPU ({ms(t.parse_cpu_ms)}):
+            la máquina estaba saturada. El trabajo real son ~{ms(t.parse_cpu_ms)}.
           </p>
         )}
       </CardContent>
     </Card>
-  )
+  );
 }
 
 function ResultTable({ result }: { result: ParsedFile }) {
   const headers =
     result.columns.length > 0
       ? result.columns
-      : Array.from({ length: result.data[0]?.length ?? 0 }, (_, i) => `Col ${i + 1}`)
-  const preview = result.data.slice(0, PREVIEW_ROWS)
+      : Array.from({ length: result.data[0]?.length ?? 0 }, (_, i) => `Col ${i + 1}`);
+  const preview = result.data.slice(0, PREVIEW_ROWS);
 
   return (
     <Card>
@@ -86,7 +79,9 @@ function ResultTable({ result }: { result: ParsedFile }) {
             <TableHeader>
               <TableRow>
                 {headers.map((h, i) => (
-                  <TableHead key={i} className="whitespace-nowrap">{h}</TableHead>
+                  <TableHead key={i} className="whitespace-nowrap">
+                    {h}
+                  </TableHead>
                 ))}
               </TableRow>
             </TableHeader>
@@ -110,7 +105,8 @@ function ResultTable({ result }: { result: ParsedFile }) {
                     colSpan={Math.max(headers.length, 1)}
                     className="py-2 text-center text-xs text-muted-foreground"
                   >
-                    Mostrando {preview.length} de {result.stats.total_rows.toLocaleString('es-ES')} filas
+                    Mostrando {preview.length} de {result.stats.total_rows.toLocaleString("es-ES")}{" "}
+                    filas
                   </TableCell>
                 </TableRow>
               )}
@@ -129,7 +125,7 @@ function ResultTable({ result }: { result: ParsedFile }) {
         </div>
       </CardContent>
     </Card>
-  )
+  );
 }
 
 /**
@@ -138,14 +134,14 @@ function ResultTable({ result }: { result: ParsedFile }) {
  * API; this admin is otherwise for monitoring (see Procesamientos / Dashboard).
  */
 export default function ProcessPage() {
-  const [files, setFiles] = useState<File[]>([])
-  const file = files[0] ?? null
+  const [files, setFiles] = useState<File[]>([]);
+  const file = files[0] ?? null;
 
   const process = useMutation({
     mutationFn: () => filesApi.process(file as File, { has_headers: true, max_rows: PREVIEW_ROWS }),
-  })
+  });
 
-  const result = process.data
+  const result = process.data;
 
   return (
     <AuthenticatedLayout title="Procesar archivo">
@@ -158,8 +154,11 @@ export default function ProcessPage() {
             </div>
             <p className="mt-1 text-muted-foreground">
               Prueba rápida del servicio: sube un Excel o CSV y comprueba el JSON que devuelve la
-              API. Toda la actividad real queda registrada en{' '}
-              <a href="/admin/jobs" className="underline underline-offset-2">Procesamientos</a>.
+              API. Toda la actividad real queda registrada en{" "}
+              <a href="/admin/jobs" className="underline underline-offset-2">
+                Procesamientos
+              </a>
+              .
             </p>
           </div>
 
@@ -168,8 +167,8 @@ export default function ProcessPage() {
               <FileDropzone
                 value={files}
                 onChange={(f) => {
-                  setFiles(f)
-                  process.reset()
+                  setFiles(f);
+                  process.reset();
                 }}
                 multiple={false}
                 maxSizeMb={100}
@@ -181,9 +180,13 @@ export default function ProcessPage() {
                 className="gap-2"
               >
                 {process.isPending ? (
-                  <><Loader2 className="h-4 w-4 animate-spin" /> Procesando…</>
+                  <>
+                    <Loader2 className="h-4 w-4 animate-spin" /> Procesando…
+                  </>
                 ) : (
-                  <><Upload className="h-4 w-4" /> Procesar archivo</>
+                  <>
+                    <Upload className="h-4 w-4" /> Procesar archivo
+                  </>
                 )}
               </Button>
             </CardContent>
@@ -194,7 +197,7 @@ export default function ProcessPage() {
               <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
               <span>
                 {(process.error as { response?: { data?: { error?: string } } })?.response?.data
-                  ?.error ?? 'No se pudo procesar el archivo.'}
+                  ?.error ?? "No se pudo procesar el archivo."}
               </span>
             </div>
           )}
@@ -206,7 +209,7 @@ export default function ProcessPage() {
                   <CardTitle className="text-base">Resultado</CardTitle>
                   <CardDescription className="flex flex-wrap items-center gap-2">
                     <Badge variant="outline">{result.format.toUpperCase()}</Badge>
-                    <span>{result.stats.total_rows.toLocaleString('es-ES')} filas</span>
+                    <span>{result.stats.total_rows.toLocaleString("es-ES")} filas</span>
                     <span>·</span>
                     <span>{result.stats.columns} columnas</span>
                     <span>·</span>
@@ -229,5 +232,5 @@ export default function ProcessPage() {
         </div>
       </Main>
     </AuthenticatedLayout>
-  )
+  );
 }

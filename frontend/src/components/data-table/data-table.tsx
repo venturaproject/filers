@@ -1,5 +1,5 @@
-import { flexRender, Table as TanstackTable } from '@tanstack/react-table'
-import { GripVertical } from 'lucide-react'
+import { flexRender, Table as TanstackTable } from "@tanstack/react-table";
+import { GripVertical } from "lucide-react";
 import {
   Table,
   TableBody,
@@ -7,26 +7,26 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from '@/components/ui/table'
+} from "@/components/ui/table";
 
 interface DataTableProps<T> {
-  table: TanstackTable<T>
-  colCount: number
-  emptyMessage?: string
-  onDragStart: (id: string) => void
-  onDrop: (id: string) => void
-  fixedColumnIds?: string[]
-  onRowClick?: (row: T) => void
-  isRowActive?: (row: T) => boolean
+  table: TanstackTable<T>;
+  colCount: number;
+  emptyMessage?: string;
+  onDragStart: (id: string) => void;
+  onDrop: (id: string) => void;
+  fixedColumnIds?: string[];
+  onRowClick?: (row: T) => void;
+  isRowActive?: (row: T) => boolean;
 }
 
 export function DataTable<T>({
   table,
   colCount,
-  emptyMessage = 'No results found.',
+  emptyMessage = "No results found.",
   onDragStart,
   onDrop,
-  fixedColumnIds = ['select', 'actions'],
+  fixedColumnIds = ["select", "actions"],
   onRowClick,
   isRowActive,
 }: DataTableProps<T>) {
@@ -36,7 +36,7 @@ export function DataTable<T>({
         {table.getHeaderGroups().map((hg) => (
           <TableRow key={hg.id}>
             {hg.headers.map((header) => {
-              const isFixed = fixedColumnIds.includes(header.column.id)
+              const isFixed = fixedColumnIds.includes(header.column.id);
               return (
                 <TableHead
                   key={header.id}
@@ -44,7 +44,7 @@ export function DataTable<T>({
                   onDragStart={!isFixed ? () => onDragStart(header.column.id) : undefined}
                   onDragOver={!isFixed ? (e) => e.preventDefault() : undefined}
                   onDrop={!isFixed ? () => onDrop(header.column.id) : undefined}
-                  className={!isFixed ? 'cursor-grab select-none' : undefined}
+                  className={!isFixed ? "cursor-grab select-none" : undefined}
                 >
                   <div className="flex items-center gap-1">
                     {!isFixed && (
@@ -53,7 +53,7 @@ export function DataTable<T>({
                     {flexRender(header.column.columnDef.header, header.getContext())}
                   </div>
                 </TableHead>
-              )
+              );
             })}
           </TableRow>
         ))}
@@ -61,10 +61,7 @@ export function DataTable<T>({
       <TableBody>
         {table.getRowModel().rows.length === 0 ? (
           <TableRow>
-            <TableCell
-              colSpan={colCount}
-              className="h-24 text-center text-muted-foreground"
-            >
+            <TableCell colSpan={colCount} className="h-24 text-center text-muted-foreground">
               {emptyMessage}
             </TableCell>
           </TableRow>
@@ -72,8 +69,8 @@ export function DataTable<T>({
           table.getRowModel().rows.map((row) => (
             <TableRow
               key={row.id}
-              data-state={isRowActive?.(row.original) ? 'selected' : undefined}
-              className={onRowClick ? 'cursor-pointer' : undefined}
+              data-state={isRowActive?.(row.original) ? "selected" : undefined}
+              className={onRowClick ? "cursor-pointer" : undefined}
               onClick={onRowClick ? () => onRowClick(row.original) : undefined}
             >
               {row.getVisibleCells().map((cell) => (
@@ -86,5 +83,5 @@ export function DataTable<T>({
         )}
       </TableBody>
     </Table>
-  )
+  );
 }

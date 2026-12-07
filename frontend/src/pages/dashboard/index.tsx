@@ -1,25 +1,14 @@
-import { AuthenticatedLayout } from '@/layouts'
-import {
-  Bar,
-  BarChart,
-  CartesianGrid,
-  XAxis,
-} from 'recharts'
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card'
+import { AuthenticatedLayout } from "@/layouts";
+import { Bar, BarChart, CartesianGrid, XAxis } from "recharts";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import {
   ChartContainer,
   ChartTooltip,
   ChartTooltipContent,
   type ChartConfig,
-} from '@/components/ui/chart'
-import { Badge } from '@/components/ui/badge'
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
+} from "@/components/ui/chart";
+import { Badge } from "@/components/ui/badge";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
   Table,
   TableBody,
@@ -27,45 +16,45 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from '@/components/ui/table'
-import { Main } from '@/components/layout/main'
-import { MetricStatCard } from '@/components/metric-stat-card'
-import NotificationList from '@/components/notification/notification-list'
-import { Clock, FileSpreadsheet, Layers, Timer } from 'lucide-react'
-import { useNavigate } from 'react-router-dom'
-import type { JobSummary } from '@/services/files-api'
-import { OPERATION_LABEL, ORIGIN_LABEL, formatDuration } from '@/pages/process/jobs-columns'
-import { JobStatusBadge } from '@/pages/process/status-badge'
+} from "@/components/ui/table";
+import { Main } from "@/components/layout/main";
+import { MetricStatCard } from "@/components/metric-stat-card";
+import NotificationList from "@/components/notification/notification-list";
+import { Clock, FileSpreadsheet, Layers, Timer } from "lucide-react";
+import { useNavigate } from "react-router-dom";
+import type { JobSummary } from "@/services/files-api";
+import { OPERATION_LABEL, ORIGIN_LABEL, formatDuration } from "@/pages/process/jobs-columns";
+import { JobStatusBadge } from "@/pages/process/status-badge";
 
 // ── Types ───────────────────────────────────────────────────────────────────
 
 interface OperationStats {
-  count: number
-  failed: number
-  avg_ms: number | null
-  p95_ms: number | null
+  count: number;
+  failed: number;
+  avg_ms: number | null;
+  p95_ms: number | null;
 }
 
 interface Processings {
-  total: number
-  last_24h: number
-  total_rows: number
-  by_kind: Record<string, number>
-  by_origin: Record<string, number>
-  by_status: Record<string, number>
-  by_operation: Record<string, number>
-  avg_ms: number | null
-  p95_ms: number | null
-  error_rate: number | null
-  per_operation: Record<string, OperationStats>
-  timeline: { hour: string; total: number; failed: number }[]
+  total: number;
+  last_24h: number;
+  total_rows: number;
+  by_kind: Record<string, number>;
+  by_origin: Record<string, number>;
+  by_status: Record<string, number>;
+  by_operation: Record<string, number>;
+  avg_ms: number | null;
+  p95_ms: number | null;
+  error_rate: number | null;
+  per_operation: Record<string, OperationStats>;
+  timeline: { hour: string; total: number; failed: number }[];
 }
 
 export interface DashboardData {
-  processings: Processings
-  in_flight: { pending: number; running: number; failed: number }
-  counts: { users: number; roles: number; api_clients: number }
-  recent: JobSummary[]
+  processings: Processings;
+  in_flight: { pending: number; running: number; failed: number };
+  counts: { users: number; roles: number; api_clients: number };
+  recent: JobSummary[];
 }
 
 export const EMPTY_DASHBOARD: DashboardData = {
@@ -86,19 +75,19 @@ export const EMPTY_DASHBOARD: DashboardData = {
   in_flight: { pending: 0, running: 0, failed: 0 },
   counts: { users: 0, roles: 0, api_clients: 0 },
   recent: [],
-}
+};
 
 const timelineConfig = {
-  total: { label: 'Total', color: 'hsl(var(--chart-1))' },
-  failed: { label: 'Con error', color: 'hsl(var(--destructive))' },
-} satisfies ChartConfig
+  total: { label: "Total", color: "hsl(var(--chart-1))" },
+  failed: { label: "Con error", color: "hsl(var(--destructive))" },
+} satisfies ChartConfig;
 
-function ActivityTimeline({ data }: { data: Processings['timeline'] }) {
+function ActivityTimeline({ data }: { data: Processings["timeline"] }) {
   const chartData = data.map((d) => ({
     ...d,
     ok: Math.max(0, d.total - d.failed),
-    label: new Date(d.hour).toLocaleTimeString('es-ES', { hour: '2-digit' }),
-  }))
+    label: new Date(d.hour).toLocaleTimeString("es-ES", { hour: "2-digit" }),
+  }));
   return (
     <ChartContainer config={timelineConfig} className="h-48 w-full">
       <BarChart data={chartData} margin={{ left: 0, right: 0 }}>
@@ -109,23 +98,17 @@ function ActivityTimeline({ data }: { data: Processings['timeline'] }) {
         <Bar dataKey="failed" stackId="a" fill="var(--color-failed)" radius={[2, 2, 0, 0]} />
       </BarChart>
     </ChartContainer>
-  )
+  );
 }
 
 // ── Breakdown bars ──────────────────────────────────────────────────────────
 
-function Breakdown({
-  map,
-  label,
-}: {
-  map: Record<string, number>
-  label: (k: string) => string
-}) {
-  const entries = Object.entries(map).sort((a, b) => b[1] - a[1])
-  const max = Math.max(1, ...entries.map(([, v]) => v))
+function Breakdown({ map, label }: { map: Record<string, number>; label: (k: string) => string }) {
+  const entries = Object.entries(map).sort((a, b) => b[1] - a[1]);
+  const max = Math.max(1, ...entries.map(([, v]) => v));
 
   if (entries.length === 0) {
-    return <p className="text-sm text-muted-foreground">Sin datos todavía.</p>
+    return <p className="text-sm text-muted-foreground">Sin datos todavía.</p>;
   }
 
   return (
@@ -135,26 +118,23 @@ function Breakdown({
           <div className="flex justify-between text-sm">
             <span>{label(key)}</span>
             <span className="tabular-nums text-muted-foreground">
-              {value.toLocaleString('es-ES')}
+              {value.toLocaleString("es-ES")}
             </span>
           </div>
           <div className="h-2 rounded bg-muted">
-            <div
-              className="h-2 rounded bg-primary"
-              style={{ width: `${(value / max) * 100}%` }}
-            />
+            <div className="h-2 rounded bg-primary" style={{ width: `${(value / max) * 100}%` }} />
           </div>
         </div>
       ))}
     </div>
-  )
+  );
 }
 
 // ── Page ────────────────────────────────────────────────────────────────────
 
 export default function Dashboard({ data }: { data: DashboardData }) {
-  const navigate = useNavigate()
-  const { processings: p, in_flight, counts, recent } = data
+  const navigate = useNavigate();
+  const { processings: p, in_flight, counts, recent } = data;
 
   return (
     <AuthenticatedLayout title="Dashboard">
@@ -178,8 +158,8 @@ export default function Dashboard({ data }: { data: DashboardData }) {
                 value={p.total}
                 subtitle={
                   p.error_rate != null
-                    ? `${(p.error_rate * 100).toFixed(1)}% con error · ${p.total_rows.toLocaleString('es-ES')} filas`
-                    : `${p.total_rows.toLocaleString('es-ES')} filas en total`
+                    ? `${(p.error_rate * 100).toFixed(1)}% con error · ${p.total_rows.toLocaleString("es-ES")} filas`
+                    : `${p.total_rows.toLocaleString("es-ES")} filas en total`
                 }
                 icon={FileSpreadsheet}
                 sparklineColor="#6366f1"
@@ -200,8 +180,8 @@ export default function Dashboard({ data }: { data: DashboardData }) {
               />
               <MetricStatCard
                 title="Latencia media"
-                value={p.avg_ms != null ? formatDuration(p.avg_ms) : '—'}
-                subtitle={p.p95_ms != null ? `p95 ${formatDuration(p.p95_ms)}` : 'Sin datos'}
+                value={p.avg_ms != null ? formatDuration(p.avg_ms) : "—"}
+                subtitle={p.p95_ms != null ? `p95 ${formatDuration(p.p95_ms)}` : "Sin datos"}
                 icon={Timer}
                 sparklineColor="#3b82f6"
               />
@@ -246,16 +226,16 @@ export default function Dashboard({ data }: { data: DashboardData }) {
                             </TableCell>
                             <TableCell className="text-right tabular-nums">{s.count}</TableCell>
                             <TableCell className="text-right tabular-nums">
-                              {s.avg_ms != null ? formatDuration(s.avg_ms) : '—'}
+                              {s.avg_ms != null ? formatDuration(s.avg_ms) : "—"}
                             </TableCell>
                             <TableCell className="text-right tabular-nums">
-                              {s.p95_ms != null ? formatDuration(s.p95_ms) : '—'}
+                              {s.p95_ms != null ? formatDuration(s.p95_ms) : "—"}
                             </TableCell>
                             <TableCell className="text-right tabular-nums">
                               {s.failed > 0 ? (
                                 <span className="text-destructive">{s.failed}</span>
                               ) : (
-                                '0'
+                                "0"
                               )}
                             </TableCell>
                           </TableRow>
@@ -333,14 +313,15 @@ export default function Dashboard({ data }: { data: DashboardData }) {
                         <TableRow
                           key={j.id}
                           className="cursor-pointer"
-                          onClick={() => navigate('/admin/jobs')}
+                          onClick={() => navigate("/admin/jobs")}
                         >
                           <TableCell className="max-w-[220px] truncate font-medium">
                             {j.label ?? j.id.slice(0, 8)}
                           </TableCell>
                           <TableCell>
                             <Badge variant="secondary" className="font-normal">
-                              {(OPERATION_LABEL as Record<string, string>)[j.operation] ?? j.operation}
+                              {(OPERATION_LABEL as Record<string, string>)[j.operation] ??
+                                j.operation}
                             </Badge>
                           </TableCell>
                           <TableCell>
@@ -352,10 +333,10 @@ export default function Dashboard({ data }: { data: DashboardData }) {
                             <JobStatusBadge status={j.status} />
                           </TableCell>
                           <TableCell className="text-right tabular-nums">
-                            {j.total_rows.toLocaleString('es-ES')}
+                            {j.total_rows.toLocaleString("es-ES")}
                           </TableCell>
                           <TableCell className="text-xs text-muted-foreground">
-                            {new Date(j.created_at).toLocaleString('es-ES')}
+                            {new Date(j.created_at).toLocaleString("es-ES")}
                           </TableCell>
                         </TableRow>
                       ))}
@@ -381,5 +362,5 @@ export default function Dashboard({ data }: { data: DashboardData }) {
         </Tabs>
       </Main>
     </AuthenticatedLayout>
-  )
+  );
 }

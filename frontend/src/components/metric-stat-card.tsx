@@ -1,51 +1,46 @@
-import { Card, CardContent } from '@/components/ui/card'
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from '@/components/ui/tooltip'
-import { Info, type LucideIcon } from 'lucide-react'
+import { Card, CardContent } from "@/components/ui/card";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
+import { Info, type LucideIcon } from "lucide-react";
 
 interface MetricStatCardProps {
-  title: string
-  value: number | string
-  subtitle: string
-  icon: LucideIcon
-  tooltip?: string
-  trend?: number
-  trendLabel?: string
-  detailsLabel?: string
-  sparklineColor: string
-  sparklineData?: number[]
+  title: string;
+  value: number | string;
+  subtitle: string;
+  icon: LucideIcon;
+  tooltip?: string;
+  trend?: number;
+  trendLabel?: string;
+  detailsLabel?: string;
+  sparklineColor: string;
+  sparklineData?: number[];
 }
 
 function buildSparklinePath(values: number[]): string {
-  const points = values.length > 1 ? values : [4, 7, 5, 8, 6, 9]
-  const max = Math.max(...points)
-  const min = Math.min(...points)
-  const range = max - min || 1
+  const points = values.length > 1 ? values : [4, 7, 5, 8, 6, 9];
+  const max = Math.max(...points);
+  const min = Math.min(...points);
+  const range = max - min || 1;
   const coordinates = points.map((value, index) => ({
     x: (index / Math.max(points.length - 1, 1)) * 100,
     y: 34 - ((value - min) / range) * 28 - 3,
-  }))
+  }));
 
   return coordinates
     .map((point, index) => {
       if (index === 0) {
-        return `M ${point.x.toFixed(2)} ${point.y.toFixed(2)}`
+        return `M ${point.x.toFixed(2)} ${point.y.toFixed(2)}`;
       }
 
-      const previous = coordinates[index - 1]
-      const controlX = previous.x + (point.x - previous.x) * 0.35
+      const previous = coordinates[index - 1];
+      const controlX = previous.x + (point.x - previous.x) * 0.35;
 
-      return `C ${controlX.toFixed(2)} ${previous.y.toFixed(2)}, ${controlX.toFixed(2)} ${point.y.toFixed(2)}, ${point.x.toFixed(2)} ${point.y.toFixed(2)}`
+      return `C ${controlX.toFixed(2)} ${previous.y.toFixed(2)}, ${controlX.toFixed(2)} ${point.y.toFixed(2)}, ${point.x.toFixed(2)} ${point.y.toFixed(2)}`;
     })
-    .join(' ')
+    .join(" ");
 }
 
 function formatMetricValue(value: number | string): string {
-  return typeof value === 'number' ? value.toLocaleString('es-ES') : value
+  return typeof value === "number" ? value.toLocaleString("es-ES") : value;
 }
 
 export function MetricStatCard({
@@ -105,5 +100,5 @@ export function MetricStatCard({
         </div>
       </CardContent>
     </Card>
-  )
+  );
 }

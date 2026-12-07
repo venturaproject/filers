@@ -57,6 +57,8 @@ cd frontend
 pnpm install --frozen-lockfile
 pnpm dev
 pnpm lint
+pnpm format
+pnpm format:check
 pnpm tsc
 pnpm build
 ```
